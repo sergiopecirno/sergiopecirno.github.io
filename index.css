@@ -14,8 +14,8 @@ main {
   width: 100%;
   max-width: 38rem;
   padding: 1.5rem;
-  background: #a9cbcd; /* Change the container color here. */
-  border: 1px solid #ddd;
+  background: #ffffff; /* Change the container color here. */
+  border: 1px solid #ffffff;
   border-radius: 8px;
 }
 
