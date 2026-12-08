@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation, an essay by Sergio Pecirno.">
+  <meta name="description" content="Predictive Cognitive Maps and the Successor Representation, an essay by Sergio Pecirno.">
   <link rel="stylesheet" href="../index.css">
-  <title>Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation | Sergio Pecirno</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+  <title>Predictive Cognitive Maps and the Successor Representation | Sergio Pecirno</title>
   <style>
     main {
       max-width: 44rem;
@@ -32,12 +36,30 @@
       text-align: justify;
       hyphens: auto;
     }
-    sup a {
+    sup a, .fn-mark {
       text-decoration: none;
     }
-    .references {
+    .katex {
+      font-size: 1.05em;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.2rem 0;
+    }
+    .footnotes, .references {
       font-size: 0.85rem;
       color: #555;
+    }
+    .footnotes {
+      border-top: 1px solid #ddd;
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+    }
+    .footnotes p {
+      margin: 0.4rem 0;
+    }
+    .references {
       padding-left: 1.8rem;
     }
     .references li {
@@ -52,116 +74,181 @@
 <body>
   <main>
     <article>
-      <h1>Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation</h1>
-      <p class="byline">Sergio Pecirno &middot; <a href="Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation.pdf" target="_blank" rel="noopener noreferrer">pdf</a> | <a href="../../essays.html">Essays</a></p>
+      <h1>Predictive Cognitive Maps and the Successor Representation</h1>
+      <p class="byline">Sergio Pecirno &middot; <a href="../pdf/Predictive Cognitive Maps and the Successor Representation.pdf" target="_blank" rel="noopener noreferrer">pdf</a> | <a href="../../essays.html">Essays</a></p>
 
-      <h2>Synaptic Plasticity Introduction</h2>
+      <h2>Introduction</h2>
 
       <p>
-        Neuroscience has gained a lot from progress in machine learning. Reinforcement learning, connectionist neural networks<sup><a href="#ref-1">1</a></sup>, and deep learning<sup><a href="#ref-2">2</a></sup> research have provided us with the notion that large-scale dynamic reconfiguration of parameters facilitates different forms of learning, memory, and behavior. Specifically, reinforcement learning has given us a method for revealing the theoretical structure of learning and behavior in behaving biological systems. Yet there remain many challenges in uncovering the neural mechanisms which underlie these processes. One crucial element is how changes in the brain at the single neuron and population level give rise to this structure. These changes are largely considered to occur as a result of synaptic plasticity. Recent experimental progress has yielded fruitful progress in elucidating the underlying normative characteristics of activity in the hippocampus. Yet, how these phenomena are instantiated in the biophysical properties of single neurons remains elusive. More specifically the problem is how individual, and populations of neurons reconfigure their connections to facilitate neuronal learning that instantiates a predictive behaviorally relevant representation.
+        Cognitive maps [see essay <a href="A Brief History of Cognitive Maps.html">A Brief History of Cognitive Maps</a>, for a detailed introduction on cognitive maps] and their latent structure provide a model of an individual’s experience and the knowledge of where one is in the world<sup><a href="#ref-1">1,2</a></sup>. The hippocampus displays rich heterogeneity in its activity, with substantial evidence emphasizing the spatial nature of place cells and other evidence demonstrating that cognitive maps can be constructed from various non-spatial sensory features<sup><a href="#ref-3">3–8</a></sup>, generalize to conceptual spaces<sup><a href="#ref-9">9</a></sup>, or even encode the reward-value-based structure of a given task<sup><a href="#ref-10">10</a></sup>. Hippocampal activity has also been shown to exhibit distinct spatial tuning depending on behavioral context<sup><a href="#ref-11">11–13</a></sup>. A crucial aspect of this behavioral dependence has been highlighted by more recent evidence, which suggests that the spatial dependency of place cells is modulated not only by current location but also by past and future locations in a trajectory-dependent manner<sup><a href="#ref-14">14–17</a></sup>. The behavioral dependence of cognitive maps suggests they are shaped by an individual’s unique experiences and can be used to encourage flexible action selection and adaptive behavior. These data have motivated theories proposing that cognitive maps and their neural instantiations encode a generalizable predictive representation of experienced transitions between states<sup><a href="#ref-18">18–22</a></sup>. The most widely used formalism for describing the structure of these predictive representations is the successor representation (SR), a reinforcement learning model in which a state-space model is learned by building predictive relationships between a given state and its successor states<sup><a href="#ref-23">23</a></sup>. A key feature of this model is the encoding of states by their temporal relationships to nearby states. This means that the learned structure is heavily dependent on the order in which states are sampled, which can explain much of the phenomena exhibited by hippocampal place cells. Under this framework, the activity of place cells does not inherently represent the individual’s current location, but rather expectations about future spatial location<sup><a href="#ref-18">18,19</a></sup>. In fact, the SR can account for a broad range of neuronal and behavioral cognitive mapping phenomena exhibited by both rodents and humans<sup><a href="#ref-19">19,24–32</a></sup>.
       </p>
 
-      <h2>Hebbian Spike Timing Dependent Plasticity (STDP): Where Dogmatic Synaptic Plasticity Learning Rules Fall Short</h2>
+      <h2>Formalizing Reinforcement Learning</h2>
 
       <p>
-        The dominant model of learning in neural systems is largely Hebbian learning. This is a form of associative neural learning guided by an unsupervised process. Here, information in a system is encoded and propagated through the formation of cell assemblies<sup><a href="#ref-3">3</a></sup>. Cell assemblies form on the basis of the Hebbian primary postulate. This postulate states that, Hebbian-STDP encompasses a short timescale, on the order of tens of milliseconds, bi-directional learning rule. This form of plasticity posits that causal and acausal pairings of pre- and post-synaptic activity require coincident and repetitive stimulation to induce long-term potentiation (LTP)<sup><a href="#ref-4">4</a></sup> and long-term depression (LTD)<sup><a href="#ref-5">5,6</a></sup>. This dependency on precise timing of pre- and post-synaptic inputs, appears to be a fundamental and ubiquitous property of neural plasticity across different brain regions and species<sup><a href="#ref-7">7–11</a></sup>. The primary cellular machinery involved in inducing LTP are well characterized <i>in-vitro</i>, such as the dependency on NMDA-receptors (NMDARs) and voltage gated calcium channels (VGCCs) triggering an increase in calcium influx which corresponds to post-synaptic modification increasing or decreasing the prevalence of post-synaptic receptors and levels of single-channel conductances<sup><a href="#ref-12">12</a></sup>. The direction of change (potentiation or depression) has been shown to be modulated by the magnitude of calcium (Ca<sup>2+</sup>) influx, with high Ca<sup>2+</sup> generating LTP moderate to low levels of Ca<sup>2+</sup> generating LTD<sup><a href="#ref-13">13</a></sup>. The extent to which traditional STDP exhibits heterogeneous effects suggests that different synaptic learning rules are implemented depending on a variety of additional factors beyond the precise timing of spikes. STDP is powerful learning rule fundamental to learning and memory in both neural and non-neural architectures<sup><a href="#ref-14">14–22</a></sup>. Despite this, the primary requirements of STDP provide unique difficulties for different forms of associative learning.
-      </p>
-
-      <p>
-        First, behavior occurs on a time scale of seconds or longer. STDP posits that synaptic plasticity occurs on the order of 10s of milliseconds and cannot explain associative learning of events separated by seconds or more<sup><a href="#ref-23">23,24</a></sup>. Second, STDP requires coincidental activity on the order of &lt;50ms and many pre-post synaptic pairings to induce any meaningful potentiation<sup><a href="#ref-25">25</a></sup>. Therefore, STDP falls short as a rule that implements neural changes that require rapid onset dynamic weight changes to facilitate one-shot or few-shot learning<sup><a href="#ref-17">17,26,27</a></sup>. Third, Hebbian plasticity is an unsupervised process. This poses challenges for the well-known credit-assignment problem, i.e., how does the outcome of an action modify the correct synapses that drove associated with generating that action<sup><a href="#ref-24">24,28–30</a></sup>. Under the standard STDP framework extra modifications are necessary to compensate for these common pitfalls. Solutions, such as the use of third-factor learning rules<sup><a href="#ref-17">17,17</a></sup>, are required for instantiating longer time scale behaviorally relevant predictive representations.
-      </p>
-
-      <h2>Behavioral Time Scale Synaptic Plasticity Solves Many of the Aforementioned Limitations Traditional Models of STDP Entail</h2>
-
-      <p>
-        Behavioral time scale synaptic plasticity (BTSP)<sup><a href="#ref-31">31</a></sup> is a recently discovered form of synaptic plasticity, which naturally contains the solutions to the key issues mentioned above. BTSP may provide a solution to how the hippocampus instantiates SR-like predictive representations.
+        Reinforcement learning (RL)<sup><a href="#ref-33">33</a></sup> differs from other forms of machine learning because it is explicitly behavior-dependent: an agent learns by trial-and-error interaction with an environment. More precisely, RL is a computational framework for learning optimal policies from experience. It typically models behavior as a Markov decision process (MDP) defined by a set of states \(s \in S\); a set of actions \(a \in A\); a (optional) transition function \(P(s' \mid s, a)\) describing the probability of reaching state \(s'\) after taking action \(a\) from state \(s\); a reward function \(R(s)\) or \(R(s, a)\); and a discount factor \(\lambda \in [0,1]\) that determines how future rewards are weighted. In many RL algorithms, a policy, \(\pi\), is derived from the reward function and specifies which action should be taken at each state, \(\pi(a \mid s)\). RL methods deploy some combination of these features. Typically, RL algorithms are defined by these core features and revolve around maximizing expected discounted cumulative reward. Various RL methods differ in how they represent and learn these fundamental components.
       </p>
 
       <p>
-        The primary mechanism of BTSP in CA1 hippocampal pyramidal neurons are Ca<sup>2+</sup> induced dendritic plateau potentials which enable a potentiated target neuron to integrate inputs that span a seconds-long time scale pre- and post-potentiation<sup><a href="#ref-28">28,31–44</a></sup>. It has long been known that the dendrites of pyramidal neurons are effectively multi-compartment non-linear regenerative integrators which enable computations distinct from somatic output<sup><a href="#ref-40">40,42,45–53</a></sup>. Dendritic plateau potentials (dPP) are characterized by a slow ramp like depolarization facilitated by extended time scale Ca<sup>2+</sup> influx. While dPPs can occur in isolation from somatic depolarization they are generally associated with depolarizing complex burst firing at the soma<sup><a href="#ref-25">25,54–56</a></sup>. The role of these dendritic events in inducing synaptic plasticity is unique. dPPs occurring in the dendrites of hippocampal pyramidal neurons have been shown to facilitate the integration of pre-synaptic active inputs, that fired roughly ~2-3 seconds before post-synaptic output, and ~1-2 seconds after. These dendritic events can occur globally propagating across entire dendritic branches or locally in single dendrites<sup><a href="#ref-39">39</a></sup>. This mechanism has been thought to propose a solution to the credit-assignment problem in neurons and facilitate synaptic associative learning at an extended, behaviorally relevant, time scale. BTSP has been shown to induce rapid significant increases in synaptic strength after just a single plateau potential. This one-shot induction has been shown to be a sufficient mechanism to explain the initial induction of place field in previously inactive neurons. This property also explains the rapid reconfiguration of a single neurons location of firing as well as the tendency for place fields to gradually shift backwards over the course of experience in a linear track environment<sup><a href="#ref-31">31,41</a></sup>.
+        Reinforcement learning has been useful to both psychologists and neuroscientists because it often provides normative descriptions of many behavioral and neural phenomena. Interestingly, many of the early intuitions in RL come from observations in biological learning. For example, a learning algorithm known as temporal-difference (TD) learning was based on the Rescorla-Wagner (RW) learning rule<sup><a href="#ref-34">34,35</a></sup>, which proposed a simple description of Pavlovian learning. RW is a simple, static, trial-level error model formalized by the equations [Eq. 1,2]:
+      </p>
+
+      \[ \Delta V = \alpha\beta(\lambda - V) \tag{1} \]
+      \[ V_{t+1} \leftarrow V_t + \Delta V \tag{2} \]
+
+      <p>
+        In this model, \(t\) indexes a given trial, \(V\) represents the associative value of a sensory stimulus, \(\lambda\) is the value of an unconditioned stimulus, and \(\alpha, \beta\) are learning rates. The learning signal is the difference between the current value, \(V\), associated with a stimulus and the actual value, \(\lambda\), of the stimulus. Learning persists until the difference term, \((\lambda - V)\), is minimized<sup><a class="fn-mark" id="fnref-1" href="#fn-1">*</a></sup>. This formalization adequately describes how an individual, over the course of trial-and-error experience, could learn to pair an unconditioned stimulus with a conditioned stimulus [Eq. 2]. A simple extended TD-learning rule was directly derived from Eqs. 1,2:
+      </p>
+
+      \[ \delta_t = r_t + \lambda V_{t+1} - V_t \tag{3} \]
+      \[ V_{t+1} \leftarrow V_t + \delta_t \tag{4} \]
+
+      <p>
+        Where \(\delta_t\) is the prediction error at time \(t\), representing the difference between what was expected and what actually occurred, \(r_t\) is the reward received at time \(t\), \(\lambda\) is a discount factor that determines how strongly future rewards are weighted relative to immediate rewards, \(V_{t+1}\) is the predicted value of the next time step, and \(V_t\) is the predicted value of the current time step. The temporal-difference learning rule provides a generalizable algorithm for learning from experience based on a reward function. These models were used to describe early animal stimulus-response learning behavior<sup><a href="#ref-36">36,37</a></sup>. A crucial aspect of both RW and TD learning is the prediction error term, which provided the mathematical basis for reward prediction error (RPE) models of dopamine learning<sup><a href="#ref-38">38–40</a></sup>. Under RPE, the typical mammalian dopamine response does not encode the absolute value of a rewarding stimulus but rather the difference between the expected and actual values, as given by Eqs. 5,6,7:
+      </p>
+
+      \[ V(t) = \sum_{s > t} \gamma^{s-t-1} r(s) \tag{5} \]
+      \[ \delta(t) = r(t) + \gamma V(\vec{x}(t)) - V(\vec{x}(t-1)) \tag{6} \]
+      \[ V(\vec{x}(t-1)) = r(t) + \gamma V(\vec{x}(t)) \tag{7} \]
+
+      <p>
+        Where, \(V(t)\) denotes the predicted value at time \(t\), defined as the discounted sum of all future rewards \(r(s)\); \(\gamma\) is the discount factor that determines how strongly future rewards contribute to current value; \(\vec{x}(t)\) is the agent’s state at time \(t\). The reward prediction error, \(\delta(t)\), is the difference between the reward actually received at time \(t\) plus the discounted value expected in the next state, \(\gamma V(\vec{x}(t))\), and the value that had previously been predicted for the current state, \(V(\vec{x}(t-1))\). The success of early RL learning algorithms in modeling brain-behavior relationships was striking and has since persisted, offering normative descriptions of various neural and behavioral phenomena; for an extensive review of these applications, see Niv, 2009<sup><a href="#ref-41">41</a></sup>. Importantly, RL models provide useful, i.e., experimentally definable and tractable, characterizations of behavior in the form of states and their associated values, enabling researchers to link observable choices and neural responses to precisely specified computations about expected future outcomes.
+      </p>
+
+      <h2>Model-Free and Model-Based RL Distinguish Knowing What to do and Knowing Where One Is</h2>
+
+      <p>
+        Reinforcement learning methods are often divided into model-free (MF) and model-based (MB) methods, defined by whether the agent learns an explicit model of the environment’s dynamics<sup><a href="#ref-33">33</a></sup>. MF methods learn action values or policies directly from reward prediction errors. They cache values such as \(V(s)\) or \(Q(s, a)\) and use them to select actions, without representing how states lead to other states. MB methods, by contrast, learn a model of the environment, typically a transition model \(P(s' \mid s, a)\) and a reward function, which can be used to simulate outcomes and plan.
       </p>
 
       <p>
-        The biophysical properties of dPPs effectively solve many of the aforementioned limitations of Hebbian-STDP mentioned above. BTSP provides a potential mechanism whereby the hippocampal representation in CA1 is be shaped by the behavioral experience of the animal. The behavioral dependence and extended timescale of BTSP may provide one mechanism by which predictive representations, like the SR, arise and evolve over the course of experience.
-      </p>
-
-      <h2>Current Research on BTSP in Linear Track Head-Fixed Experiments</h2>
-
-      <p>
-        While BTSP has been characterized as a mechanism for inducing place fields as well as for the dynamic shifting of the CA1 representation with continued experience, these experiments have been restricted to in-vitro slice preparations and in-vivo head-fixed virtual reality linear track experimentation<sup><a href="#ref-28">28,31–44</a></sup>. This is because identifying dendritic plateau potentials in-vivo remains challenging, and currently the most effective methods for doing so require high resolution single spine imaging or intracellular and juxtaceullar voltage recordings<sup><a href="#ref-31">31,35,36</a></sup>. This limits the behavioral repertoire in which BTSP can be studied. Recent research<sup><a href="#ref-57">57</a></sup> has proposed methods for characterizing proxies of BTSP induced plasticity. One proxy is the common skew of the shape of a place field which can be explained by the direction and velocity of movement during induction of a BTSP dendritic event. Recent computational modelling results suggest we can effectively compare different synaptic learning rules to elucidate the role of BTSP in shaping hippocampal representations.
+        The RL algorithms described so far fall into the model-free category because they update behavior by directly strengthening or weakening actions based on experienced reward, rather than by learning the structure of the state space. In navigation terms, this corresponds more closely to “knowing what to do”<sup><a class="fn-mark" id="fnref-2" href="#fn-2">†</a></sup> than “knowing where one is”. This is why MF methods have provided sufficient normative descriptions of Pavlovian conditioning<sup><a href="#ref-36">36,37</a></sup> and dopamine learning<sup><a href="#ref-38">38–40</a></sup>. By comparison, “knowing where one is” naturally aligns with model-based control, in which the agent uses an internal model, such as a transition function \(P(s' \mid s, a)\), to evaluate alternative routes, infer unseen consequences, and plan novel paths<sup><a class="fn-mark" id="fnref-3" href="#fn-3">‡</a></sup>.
       </p>
 
       <p>
-        Madar et al., demonstrated that in a linear track, BTSP has been shown to induce place fields as well as explain the gradual shifting forward or backwards of a field on subsequent laps of experience<sup><a href="#ref-58">58</a></sup>. This experiment used a simple feedforward neural network, CA3 inputs to CA1. They modelled neuron outputs as classic high resolution leaky integrate and fire spiking model which varied in synaptic learning rules (STDP vs. BTSP). The modelling demonstrated that BTSP, but not Hebbian-STDP, successfully explains the place cell shifting dynamics in a 1-dimensional linear track. These results suggest that modelling CA1 using BTSP learning rules captures the dynamics of shifting fields at the individual cell level and aggregately at the population level.
+        These approaches trade off flexibility against computational cost. MF control is typically cheaper at decision time but less flexible, whereas MB control supports inference and planning but requires additional computational and representational machinery<sup><a href="#ref-44">44,45</a></sup>. This computational burden has motivated debate about how literally the brain implements MB algorithms and what neural representations could make behaviors supported by MB learning biologically plausible<sup><a href="#ref-46">46–48</a></sup>.
       </p>
 
-      <h2>BTSP is the Neural Mechanism underling the Instantiation of the Hippocampal SR</h2>
+      <h2>The Successor Representation: A Bridge Between Model-Free and Model-Based RL</h2>
 
       <p>
-        The successor representation (SR) [See essay: <a href="Predictive Cognitive Maps and the Successor Representation.html">Predictive Cognitive Maps and the Successor Representation</a> for a more detailed introduction to the relationship between cognitive maps and the SR] enables flexible and dynamic reconfiguration of representations which are continually shaped on the basis of an individual’s behavior. Using this model our recent work has demonstrated that the variance in hippocampal activity can be explained by the variance in behavior. This and other theoretical and experimental work suggest the hippocampus instantiates a predictive SR-based representation shaped by an individual’s experience. This requires neural mechanisms which capture the core features of the SR. It has been demonstrated that BTSP can explain the instantiation of place fields and common characteristics associated with their induction and the subsequent evolution of their activity. One core feature of this synaptic learning rule is its ability to rapidly induce and reconfigure place fields in a one-shot manner. Another crucial feature of this learning rule is the ability to shape receptive fields on the basis of an individual’s behavior. Due to the similarities between SR-based representations and those produced by BTSP it is plausible that this learning rule is how the hippocampus instantiates the SR.
+        The SR is a unique formalization at the intersection of these methods that might pose a solution to this trade-off. According to the SR, experience is represented in state-space as the predictive relationships between a given state and its successor states, which encode both value and transition simultaneously<sup><a href="#ref-23">23</a></sup>. The SR is defined by computing value as the expected discounted cumulative reward, \(R\), given a policy, \(\pi\):
       </p>
+
+      \[ V(s) = \mathbb{E}_{\pi}\Big[\sum_{t=0}^{\infty} \lambda^{t} R(s_t) \,\Big|\, s_0 = s\Big] \tag{8} \]
+
+      <p>
+        where \(s_t\) is the state at time \(t\). In the SR value, \(V(s)\) is derived as the dot product between the SR matrix, \(M\), and the reward function, \(R\), expressed as:
+      </p>
+
+      \[ V(s) = \sum_{s'} M(s, s')\, R(s') \tag{9} \]
+
+      <p>
+        Where the SR matrix \(M\) is the predictive state transition function that encodes the discounted occupancies of states, \(s'\), starting from state \(s\):
+      </p>
+
+      \[ M(s, s') = \mathbb{E}\Big[\sum_{t=0}^{\infty} \lambda^{t}\, \mathbb{I}(s_t = s') \,\Big|\, s_0 = s\Big] \tag{10} \]
+
+      <p>
+        where \(\mathbb{I}(\cdot) = 1\) if \(s_t = s'\) and 0 otherwise. An approximate version of the SR can be learned online using the temporal difference learning update:
+      </p>
+
+      \[ \hat{M}_{t+1}(s_t, s') = \hat{M}_t(s_t, s') + \eta\big[\mathbb{I}(s_t = s') + \gamma \hat{M}_t(s_{t+1}, s') - \hat{M}_t(s_t, s')\big] \tag{11} \]
+
+      <p>
+        Here, after transitioning from state, \(s_t \to s_{t+1}\) the SR matrix is incrementally updated to reflect future state predictions as a superposition of future states. In cases where the transition matrix is known, the SR can be analytically<sup><a href="#ref-19">19,32</a></sup> computed as the sum of a geometric matrix series that converges to:
+      </p>
+
+      \[ M = \sum_{t=0}^{\infty} \gamma^{t} T^{t} = (I - \gamma T)^{-1} \tag{12} \]
+
+      <p>
+        Where \(I\) is the identity matrix and \(\gamma^t T^t\) is the discounted transition matrix for transitioning from \(s \to s'\) at time \(t\).
+      </p>
+
+      <h2>The SR Predicts Idiosyncratic CA1 Representation in a Multicompartment Environment</h2>
+
+      <p>
+        A growing proposal is that the hippocampus instantiates a predictive representation of the experienced transitions between states. Computational work has demonstrated that models endowed with predictive objectives effectively resemble hippocampal activity<sup><a href="#ref-24">24,49–55</a></sup>. This framing explains a wide range of findings that are difficult to reconcile with purely sensory or purely geometric accounts of cognitive maps. A good model should allow us to make good experimental predictions. A uniquely successful model has been the Successor Representation. The SR naturally produces trajectory dependence, context-dependent remapping when task contingencies or policies change<sup><a href="#ref-56">56</a></sup>, and sensitivity to the non-spatial structure of a task (i.e., sensory features or abstract dimensions<sup><a href="#ref-25">25</a></sup>). Crucially, because the relevant state space can be flexibly defined, the SR framework offers a good description of the experimental diversity reviewed above.
+      </p>
+
+      <p>
+        Our most recent work contributes to a growing body of research suggesting that the hippocampus encodes a predictive state-transition structure as the SR<sup><a href="#ref-32">32</a></sup>. Specifically, we present three crucial findings supporting the hippocampus-as-a-predictive-map theory. First, traditional views suggest that geometric manipulations induce the same patterns of remapping across all individuals<sup><a href="#ref-57">57–60</a></sup>. A predictive account posits that individuals should instantiate different patterns of remapping across compartments, which is in fact what we demonstrated. Second, predictive theories suggest that we should be able to predict individual differences in representational structure from each mouse’s idiosyncratic behavioral history. In fact, computing the SR to derive the predictive transition structure across compartments enabled us to predict differences in representational structures across mice. This demonstrates that the SR is not only a compelling explanation of group-level hippocampal representations but also captures individual differences in representational structure. Lastly, given the behavioral dependence of the hippocampus, we should be able to alter the CA1 representation by altering the behavior. Our third crucial finding demonstrates that experimentally altering an animal’s navigational patterns yielded corresponding changes in hippocampal representational structure, consistent with the idea that the transition structure of experience continually shapes hippocampal cognitive maps.
+      </p>
+
+      <p>
+        This most recent work, together with the broader literature, supports the view that models endowed with a predictive objective, particularly the SR, effectively capture the state-based representations encoded by the hippocampus. Naturally, neuroscientists seek mechanistic descriptions of these phenomena. It follows that a crucial next step is to probe the mechanisms underlying how the hippocampus learns and updates a predictive structure from experience. One promising candidate is a recently discovered form of synaptic plasticity, behavioral time-scale synaptic plasticity (BTSP)<sup><a href="#ref-61">61</a></sup>. BTSP enables rapid plasticity of neural events separated by seconds-long intervals and may provide a biological substrate for learning an SR-like predictive code.
+      </p>
+
+      <div class="footnotes">
+        <p id="fn-1"><a href="#fnref-1">*</a> Hence why this is called temporal difference learning.</p>
+        <p id="fn-2"><a href="#fnref-2">†</a> “Knowing what to do” more closely resembles stimulus-response based theories of behavior.</p>
+        <p id="fn-3"><a href="#fnref-3">‡</a> This aligns with cognitive structures (cognitive maps) that represent the experienced relationships between content in the world to enable inference, generalization, and planning. Bayesian predictive theories also sometimes default to including a generative model<sup><a href="#ref-42">42,43</a></sup> of the world that also aligns with model-based methods.</p>
+      </div>
 
       <h2>Bibliography</h2>
 
       <ol class="references">
-        <li id="ref-1">Rumelhart, D. E., McClelland, J. L., &amp; AU. <i>Parallel Distributed Processing: Explorations in the Microstructure of Cognition: Foundations.</i> (The MIT Press, 1986). <a href="https://doi.org/10.7551/mitpress/5236.001.0001" target="_blank" rel="noopener noreferrer">doi:10.7551/mitpress/5236.001.0001</a>.</li>
-        <li id="ref-2">Goodfellow, I., Bengio, Y., Courville, A. &amp; Bengio, Y. <i>Deep Learning.</i> vol. 1 (MIT press Cambridge, 2016).</li>
-        <li id="ref-3">Hebb, D. <i>The organization of behavior.</i> EmphNew york. (1949).</li>
-        <li id="ref-4">Bliss, T. V. &amp; Lømo, T. Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path. <i>J. Physiol.</i> 232, 331–356 (1973).</li>
-        <li id="ref-5">Bi, G. &amp; Poo, M. Synaptic Modification by Correlated Activity: Hebb’s Postulate Revisited. <i>Annu. Rev. Neurosci.</i> 24, 139–166 (2001).</li>
-        <li id="ref-6">Feldman, D. E. The Spike-Timing Dependence of Plasticity. <i>Neuron</i> 75, 556–571 (2012).</li>
-        <li id="ref-7">Jacob, V., Brasier, D. J., Erchova, I., Feldman, D. &amp; Shulz, D. E. Spike Timing-Dependent Synaptic Depression in the In Vivo Barrel Cortex of the Rat. <i>J. Neurosci.</i> 27, 1271–1284 (2007).</li>
-        <li id="ref-8">Nishimura, Y., Perlmutter, S. I., Eaton, R. W. &amp; Fetz, E. E. Spike-Timing-Dependent Plasticity in Primate Corticospinal Connections Induced during Free Behavior. <i>Neuron</i> 80, 1301–1309 (2013).</li>
-        <li id="ref-9">Song, S. &amp; Abbott, L. F. Cortical Development and Remapping through Spike Timing-Dependent Plasticity. <i>Neuron</i> 32, 339–350 (2001).</li>
-        <li id="ref-10">Casula, E. P., Pellicciari, M. C., Picazio, S., Caltagirone, C. &amp; Koch, G. Spike-timing-dependent plasticity in the human dorso-lateral prefrontal cortex. <i>NeuroImage</i> 143, 204–213 (2016).</li>
-        <li id="ref-11">Sgritta, M., Locatelli, F., Soda, T., Prestori, F. &amp; D’Angelo, E. U. Hebbian Spike-Timing Dependent Plasticity at the Cerebellar Input Stage. <i>J. Neurosci.</i> 37, 2809–2823 (2017).</li>
-        <li id="ref-12">Malinow, R. &amp; Malenka, R. C. AMPA Receptor Trafficking and Synaptic Plasticity. <i>Annu. Rev. Neurosci.</i> 25, 103–126 (2002).</li>
-        <li id="ref-13">Lisman, J. A mechanism for the Hebb and the anti-Hebb processes underlying learning and memory. <i>Proc. Natl. Acad. Sci.</i> 86, 9574–9578 (1989).</li>
-        <li id="ref-14">Clopath, C., Büsing, L., Vasilaki, E. &amp; Gerstner, W. Connectivity reflects coding: a model of voltage-based STDP with homeostasis. <i>Nat. Neurosci.</i> 13, 344–352 (2010).</li>
-        <li id="ref-15">Gilson, M., Masquelier, T. &amp; Hugues, E. STDP Allows Fast Rate-Modulated Coding with Poisson-Like Spike Trains. <i>PLoS Comput. Biol.</i> 7, e1002231 (2011).</li>
-        <li id="ref-16">Dringenberg, H. C. The history of long-term potentiation as a memory mechanism: Controversies, confirmation, and some lessons to remember. <i>Hippocampus</i> 30, 987–1012 (2020).</li>
-        <li id="ref-17">Magee, J. C. &amp; Grienberger, C. Synaptic Plasticity Forms and Functions. <i>Annu. Rev. Neurosci.</i> 43, 95–117 (2020).</li>
-        <li id="ref-18">Hopfield, J. J. Neural networks and physical systems with emergent collective computational abilities. <i>Proc. Natl. Acad. Sci.</i> 79, 2554–2558 (1982).</li>
-        <li id="ref-19">Ocker, G. K., Litwin-Kumar, A. &amp; Doiron, B. Self-Organization of Microcircuits in Networks of Spiking Neurons with Plastic Synapses. <i>PLOS Comput. Biol.</i> 11, e1004458 (2015).</li>
-        <li id="ref-20">Caporale, N. &amp; Dan, Y. Spike Timing–Dependent Plasticity: A Hebbian Learning Rule. <i>Annu. Rev. Neurosci.</i> 31, 25–46 (2008).</li>
-        <li id="ref-21">Dan, Y. &amp; Poo, M. Spike Timing-Dependent Plasticity of Neural Circuits. <i>Neuron</i> 44, 23–30 (2004).</li>
-        <li id="ref-22">Markram, H., Gerstner, W. &amp; Sjöström, P. J. Spike-Timing-Dependent Plasticity: A Comprehensive Overview. <i>Front. Synaptic Neurosci.</i> 4, (2012).</li>
-        <li id="ref-23">Frémaux, N. &amp; Gerstner, W. Neuromodulated Spike-Timing-Dependent Plasticity, and Theory of Three-Factor Learning Rules. <i>Front. Neural Circuits</i> 9, (2016).</li>
-        <li id="ref-24">Madar, A. D. et al. Behavioral Timescale Synaptic Plasticity: A Burst in the Field of Learning and Memory. <i>J. Neurosci.</i> 45, e1332252025 (2025).</li>
-        <li id="ref-25">Markram, H., Lübke, J., Frotscher, M. &amp; Sakmann, B. Regulation of Synaptic Efficacy by Coincidence of Postsynaptic APs and EPSPs. <i>Science</i> 275, 213–215 (1997).</li>
-        <li id="ref-26">Suvrathan, A. Beyond STDP — towards diverse and functionally relevant plasticity rules. <i>Curr. Opin. Neurobiol.</i> 54, 12–19 (2019).</li>
-        <li id="ref-27">Richards, B. A. &amp; Lillicrap, T. P. Dendritic solutions to the credit assignment problem. <i>Curr. Opin. Neurobiol.</i> 54, 28–36 (2019).</li>
-        <li id="ref-28">Cone, I. &amp; Shouval, H. Z. Behavioral Time Scale Plasticity of Place Fields: Mathematical Analysis. <i>Front. Comput. Neurosci.</i> 15, 640235 (2021).</li>
-        <li id="ref-29">Suvrathan, A. Beyond STDP — towards diverse and functionally relevant plasticity rules. <i>Curr. Opin. Neurobiol.</i> 54, 12–19 (2019).</li>
-        <li id="ref-30">Richards, B. A. &amp; Lillicrap, T. P. Dendritic solutions to the credit assignment problem. <i>Curr. Opin. Neurobiol.</i> 54, 28–36 (2019).</li>
-        <li id="ref-31">Bittner, K. C., Milstein, A. D., Grienberger, C., Romani, S. &amp; Magee, J. C. Behavioral time scale synaptic plasticity underlies CA1 place fields. <i>Science</i> 357, 1033–1036 (2017).</li>
-        <li id="ref-32">Bittner, K. C. et al. Conjunctive input processing drives feature selectivity in hippocampal CA1 neurons. <i>Nat. Neurosci.</i> 18, 1133–1142 (2015).</li>
-        <li id="ref-33">Cohen, J. D., Bolstad, M. &amp; Lee, A. K. Experience-dependent shaping of hippocampal CA1 intracellular activity in novel and familiar environments. <i>eLife</i> 6, e23040 (2017).</li>
-        <li id="ref-34">Dong, C., Madar, A. D. &amp; Sheffield, M. E. J. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments. <i>Nat. Commun.</i> 12, 2977 (2021).</li>
-        <li id="ref-35">Fan, L. Z. et al. All-optical physiology resolves a synaptic basis for behavioral timescale plasticity. <i>Cell</i> 186, 543-559.e19 (2023).</li>
-        <li id="ref-36">Gonzalez, K. C. et al. Synaptic basis of feature selectivity in hippocampal neurons. <i>Nature</i> 637, 1152–1160 (2025).</li>
-        <li id="ref-37">Grienberger, C. &amp; Magee, J. C. Entorhinal cortex directs learning-related changes in CA1 representations. <i>Nature</i> 611, 554–562 (2022).</li>
-        <li id="ref-38">Grienberger, C., Chen, X. &amp; Konnerth, A. NMDA Receptor-Dependent Multidendrite Ca<sup>2+</sup> Spikes Required for Hippocampal Burst Firing In Vivo. <i>Neuron</i> 81, 1274–1281 (2014).</li>
-        <li id="ref-39">Jain, A. et al. Dendritic, delayed, stochastic CaMKII activation in behavioural time scale plasticity. <i>Nature</i> 635, 151–159 (2024).</li>
-        <li id="ref-40">Larkum, M. A cellular mechanism for cortical associations: an organizing principle for the cerebral cortex. <i>Trends Neurosci.</i> 36, 141–151 (2013).</li>
-        <li id="ref-41">Sheffield, M. E. &amp; Dombeck, D. A. The binding solution? <i>Nat. Neurosci.</i> 18, 1060–1062 (2015).</li>
-        <li id="ref-42">Tsay, D., Dudman, J. T. &amp; Siegelbaum, S. A. HCN1 Channels Constrain Synaptically Evoked Ca<sup>2+</sup> Spikes in Distal Dendrites of CA1 Pyramidal Neurons. <i>Neuron</i> 56, 1076–1089 (2007).</li>
-        <li id="ref-43">Milstein, A. D. et al. Bidirectional synaptic plasticity rapidly modifies hippocampal representations. <i>eLife</i> 10, e73046 (2021).</li>
-        <li id="ref-44">Antic, S. D., Zhou, W., Moore, A. R., Short, S. M. &amp; Ikonomu, K. D. The decade of the dendritic NMDA spike. <i>J. Neurosci. Res.</i> 88, 2991–3001 (2010).</li>
-        <li id="ref-45">Larkum, M. E., Zhu, J. J. &amp; Sakmann, B. A new cellular mechanism for coupling inputs arriving at different cortical layers. <i>Nature</i> 398, 338–341 (1999).</li>
-        <li id="ref-46">Magee, J. C. Behavioral timescale synaptic plasticity: properties, elements and functions. <i>Nat. Neurosci.</i> (2026). <a href="https://doi.org/10.1038/s41593-026-02214-2" target="_blank" rel="noopener noreferrer">doi:10.1038/s41593-026-02214-2</a>.</li>
-        <li id="ref-47">Davie, J. T., Clark, B. A. &amp; Häusser, M. The Origin of the Complex Spike in Cerebellar Purkinje Cells. <i>J. Neurosci.</i> 28, 7599–7609 (2008).</li>
-        <li id="ref-48">Gambino, F. et al. Sensory-evoked LTP driven by dendritic plateau potentials in vivo. <i>Nature</i> 515, 116–119 (2014).</li>
-        <li id="ref-49">Golding, N. L., Jung, H., Mickus, T. &amp; Spruston, N. Dendritic Calcium Spike Initiation and Repolarization Are Controlled by Distinct Potassium Channel Subtypes in CA1 Pyramidal Neurons. <i>J. Neurosci.</i> 19, 8789–8798 (1999).</li>
-        <li id="ref-50">Harnett, M. T., Xu, N.-L., Magee, J. C. &amp; Williams, S. R. Potassium Channels Control the Interaction between Active Dendritic Integration Compartments in Layer 5 Cortical Pyramidal Neurons. <i>Neuron</i> 79, 516–529 (2013).</li>
-        <li id="ref-51">Lee, B. H. et al. Fast dendritic excitations primarily mediate back-propagation in CA1 pyramidal neurons during behavior. Preprint at <a href="https://doi.org/10.64898/2026.01.03.696606" target="_blank" rel="noopener noreferrer">https://doi.org/10.64898/2026.01.03.696606</a> (2026).</li>
-        <li id="ref-52">Magee, J. C. &amp; Carruth, M. Dendritic voltage-gated ion channels regulate the action potential firing mode of hippocampal CA1 pyramidal neurons. <i>J. Neurophysiol.</i> 82, 1895–1901 (1999).</li>
-        <li id="ref-53">Schiller, J., Schiller, Y., Stuart, G. &amp; Sakmann, B. Calcium action potentials restricted to distal apical dendrites of rat neocortical pyramidal neurons. <i>J. Physiol.</i> 505, 605–616 (1997).</li>
-        <li id="ref-54">Lisman, J. E. Bursts as a unit of neural information: making unreliable synapses reliable. <i>Trends Neurosci.</i> 20, 38–43 (1997).</li>
-        <li id="ref-55">Kiehn, O. Plateau potentials and active integration in the ‘final common pathway’ for motor behaviour. <i>Trends Neurosci.</i> 14, 68–73 (1991).</li>
-        <li id="ref-56">Zeldenrust, F., Wadman, W. J. &amp; Englitz, B. Neural coding with bursts—current state and future perspectives. <i>Front. Comput. Neurosci.</i> 12, 48 (2018).</li>
-        <li id="ref-57">Sumegi, M. et al. Diverse calcium dynamics underlie place field formation in hippocampal CA1 pyramidal cells. <i>eLife</i> 13, RP103676 (2025).</li>
-        <li id="ref-58">Madar, A. D., Jiang, A., Dong, C. &amp; Sheffield, M. E. Synaptic plasticity rules driving representational shifting in the hippocampus. <i>Nat. Neurosci.</i> 28, 848–860 (2025).</li>
+        <li id="ref-1">Tolman, E. C. Cognitive maps in rats and men. <i>Psychol. Rev.</i> 55, 189–208 (1948).</li>
+        <li id="ref-2">O’Keefe, J. &amp; Nadel, L. <i>The Hippocampus as a Cognitive Map.</i> (Clarendon Press, Oxford, 1978).</li>
+        <li id="ref-3">Jeffery, K. J. &amp; Anderson, M. I. Dissociation of the geometric and contextual influences on place cells. <i>Hippocampus</i> 13, 868–872 (2003).</li>
+        <li id="ref-4">Geva-Sagiv, M., Romani, S., Las, L. &amp; Ulanovsky, N. Hippocampal global remapping for different sensory modalities in flying bats. <i>Nat. Neurosci.</i> 19, 952–958 (2016).</li>
+        <li id="ref-5">Aronov, D., Nevers, R. &amp; Tank, D. W. Mapping of a non-spatial dimension by the hippocampal–entorhinal circuit. <i>Nature</i> 543, 719–722 (2017).</li>
+        <li id="ref-6">Radvansky, B. A. &amp; Dombeck, D. A. An olfactory virtual reality system for mice. <i>Nat. Commun.</i> 9, 839 (2018).</li>
+        <li id="ref-7">Fischler, W. M. et al. Olfactory Landmarks and Path Integration Converge to Form a Cognitive Spatial Map. Preprint at <a href="https://doi.org/10.1101/752360" target="_blank" rel="noopener noreferrer">https://doi.org/10.1101/752360</a> (2019).</li>
+        <li id="ref-8">Radvansky, B. A., Oh, J. Y., Climer, J. R. &amp; Dombeck, D. A. Behavior determines the hippocampal spatial mapping of a multisensory environment. <i>Cell Rep.</i> 36, 109444 (2021).</li>
+        <li id="ref-9">Theves, S., Fernández, G. &amp; Doeller, C. F. The Hippocampus Maps Concept Space, Not Feature Space. <i>J. Neurosci.</i> 40, 7318–7325 (2020).</li>
+        <li id="ref-10">Knudsen, E. B. &amp; Wallis, J. D. Hippocampal neurons construct a map of an abstract value space. <i>Cell</i> 184, 4640-4650.e10 (2021).</li>
+        <li id="ref-11">McNaughton, B. L., Barnes, C. A. &amp; O’Keefe, J. The contributions of position, direction, and velocity to single unit activity in the hippocampus of freely-moving rats. <i>Exp. Brain Res.</i> 52, 41–49 (1983).</li>
+        <li id="ref-12">Markus, E. J. et al. Interactions between location and task affect the spatial and directional firing of hippocampal neurons. <i>J. Neurosci.</i> 15, 7079–7094 (1995).</li>
+        <li id="ref-13">Quirk, G., Muller, R. &amp; Kubie, J. The firing of hippocampal place cells in the dark depends on the rat’s recent experience. <i>J. Neurosci.</i> 10, 2008–2017 (1990).</li>
+        <li id="ref-14">Kinsky, N. R. et al. Trajectory-modulated hippocampal neurons persist throughout memory-guided navigation. <i>Nat. Commun.</i> 11, 2443 (2020).</li>
+        <li id="ref-15">Grieves, R. M., Wood, E. R. &amp; Dudchenko, P. A. Place cells on a maze encode routes rather than destinations. <i>eLife</i> 5, e15986 (2016).</li>
+        <li id="ref-16">Pettit, N. L., Yuan, X. C. &amp; Harvey, C. D. Hippocampal place codes are gated by behavioral engagement. <i>Nat. Neurosci.</i> 25, 561–566 (2022).</li>
+        <li id="ref-17">Ji, D. &amp; Wilson, M. A. Firing Rate Dynamics in the Hippocampus Induced by Trajectory Learning. <i>J. Neurosci.</i> 28, 4679–4689 (2008).</li>
+        <li id="ref-18">Stachenfeld, K. L., Botvinick, M. M. &amp; Gershman, S. J. Design principles of the hippocampal cognitive map. <i>Adv. Neural Inf. Process. Syst.</i> 27, (2014).</li>
+        <li id="ref-19">Stachenfeld, K. L., Botvinick, M. M. &amp; Gershman, S. J. The hippocampus as a predictive map. <i>Nat. Neurosci.</i> 20, 1643–1653 (2017).</li>
+        <li id="ref-20">Behrens, T. E. J. et al. What Is a Cognitive Map? Organizing Knowledge for Flexible Behavior. <i>Neuron</i> 100, 490–509 (2018).</li>
+        <li id="ref-21">Nieh, E. H. et al. Geometry of abstract learned knowledge in the hippocampus. <i>Nature</i> 595, 80–84 (2021).</li>
+        <li id="ref-22">Sun, W. et al. Learning produces an orthogonalized state machine in the hippocampus. <i>Nature</i> 640, 165–175 (2025).</li>
+        <li id="ref-23">Dayan, P. Improving Generalization for Temporal Difference Learning: The Successor Representation. <i>Neural Comput.</i> 5, 613–624 (1993).</li>
+        <li id="ref-24">Momennejad, I. et al. The successor representation in human reinforcement learning. <i>Nat. Hum. Behav.</i> 1, 680–692 (2017).</li>
+        <li id="ref-25">Gershman, S. J. The Successor Representation: Its Computational Logic and Neural Substrates. <i>J. Neurosci.</i> 38, 7193–7200 (2018).</li>
+        <li id="ref-26">Momennejad, I. &amp; Howard, M. W. Predicting the Future with Multi-scale Successor Representations. Preprint at <a href="https://doi.org/10.1101/449470" target="_blank" rel="noopener noreferrer">https://doi.org/10.1101/449470</a> (2018).</li>
+        <li id="ref-27">De Cothi, W. &amp; Barry, C. Neurobiological successor features for spatial navigation. <i>Hippocampus</i> 30, 1347–1355 (2020).</li>
+        <li id="ref-28">Momennejad, I. Learning Structures: Predictive Representations, Replay, and Generalization. <i>Curr. Opin. Behav. Sci.</i> 32, 155–166 (2020).</li>
+        <li id="ref-29">De Cothi, W. et al. Predictive maps in rats and humans for spatial navigation. <i>Curr. Biol.</i> 32, 3676-3689.e5 (2022).</li>
+        <li id="ref-30">Brunec, I. K. &amp; Momennejad, I. Predictive Representations in Hippocampal and Prefrontal Hierarchies. <i>J. Neurosci.</i> 42, 299–312 (2022).</li>
+        <li id="ref-31">Ekman, M., Kusch, S. &amp; De Lange, F. P. Successor-like representation guides the prediction of future events in human visual cortex and hippocampus. <i>eLife</i> 12, e78904 (2023).</li>
+        <li id="ref-32">Pecirno, S. A. &amp; Keinath, A. T. Environmental representations in mouse hippocampal CA1 reflect the predictive structure of navigation. <i>Curr. Biol.</i> 35, 6100-6113.e4 (2025).</li>
+        <li id="ref-33">Sutton, R. S. &amp; Barto, A. <i>Reinforcement Learning: An Introduction.</i> (The MIT Press, Cambridge, Massachusetts London, England, 2020).</li>
+        <li id="ref-34">Sutton, R. S. Learning to predict by the methods of temporal differences. <i>Mach. Learn.</i> 3, 9–44 (1988).</li>
+        <li id="ref-35">Rescorla, R. A. A theory of Pavlovian conditioning: Variations in the effectiveness of reinforcement and non-reinforcement. <i>Class. Cond. Curr. Res. Theory</i> 2, 64–69 (1972).</li>
+        <li id="ref-36">Sutton, R. S. &amp; Barto, A. G. Toward a modern theory of adaptive networks: Expectation and prediction. <i>Psychol. Rev.</i> 88, 135–170 (1981).</li>
+        <li id="ref-37">Sutton, R. S. &amp; Barto, A. G. Time-derivative models of Pavlovian reinforcement. <i>Learn. Comput. Neurosci. Found. Adapt. Netw.</i> (1988).</li>
+        <li id="ref-38">Montague, P., Dayan, P. &amp; Sejnowski, T. A framework for mesencephalic dopamine systems based on predictive Hebbian learning. <i>J. Neurosci.</i> 16, 1936–1947 (1996).</li>
+        <li id="ref-39">Schultz, W., Dayan, P. &amp; Montague, P. R. A Neural Substrate of Prediction and Reward. <i>Science</i> 275, 1593–1599 (1997).</li>
+        <li id="ref-40">Schultz, W. Predictive Reward Signal of Dopamine Neurons. <i>J. Neurophysiol.</i> 80, 1–27 (1998).</li>
+        <li id="ref-41">Niv, Y. Reinforcement learning in the brain. <i>J. Math. Psychol.</i> 53, 139–154 (2009).</li>
+        <li id="ref-42">Keller, G. B. &amp; Mrsic-Flogel, T. D. Predictive Processing: A Canonical Cortical Computation. <i>Neuron</i> 100, 424–435 (2018).</li>
+        <li id="ref-43">Clark, A. Radical Predictive Processing. <i>South. J. Philos.</i> 53, 3–27 (2015).</li>
+        <li id="ref-44">Gläscher, J., Daw, N., Dayan, P. &amp; O’Doherty, J. P. States versus rewards: dissociable neural prediction error signals underlying model-based and model-free reinforcement learning. <i>Neuron</i> 66, 585–595 (2010).</li>
+        <li id="ref-45">Lee, S. W., Shimojo, S. &amp; O’Doherty, J. P. Neural Computations Underlying Arbitration between Model-Based and Model-free Learning. <i>Neuron</i> 81, 687–699 (2014).</li>
+        <li id="ref-46">Todd, P. M. &amp; Gigerenzer, G. Précis of simple heuristics that make us smart. <i>Behav. Brain Sci.</i> 23, 727–741 (2000).</li>
+        <li id="ref-47">Keramati, M., Dezfouli, A. &amp; Piray, P. Speed/Accuracy Trade-Off between the Habitual and the Goal-Directed Processes. <i>PLoS Comput. Biol.</i> 7, e1002055 (2011).</li>
+        <li id="ref-48">Kool, W., Cushman, F. A. &amp; Gershman, S. J. When Does Model-Based Control Pay Off? <i>PLOS Comput. Biol.</i> 12, e1005090 (2016).</li>
+        <li id="ref-49">Blum, K. I. &amp; Abbott, L. F. A Model of Spatial Map Formation in the Hippocampus of the Rat. <i>Neural Comput.</i> 8, 85–93 (1996).</li>
+        <li id="ref-50">Mehta, M. R., Quirk, M. C. &amp; Wilson, M. A. Experience-Dependent Asymmetric Shape of Hippocampal Receptive Fields. <i>Neuron</i> 25, 707–715 (2000).</li>
+        <li id="ref-51">Geerts, J. P., Chersi, F., Stachenfeld, K. L. &amp; Burgess, N. A general model of hippocampal and dorsal striatal learning and decision making. <i>Proc. Natl. Acad. Sci.</i> 117, 31427–31437 (2020).</li>
+        <li id="ref-52">Whittington, J. C. R. et al. The Tolman-Eichenbaum Machine: Unifying Space and Relational Memory through Generalization in the Hippocampal Formation. <i>Cell</i> 183, 1249-1263.e23 (2020).</li>
+        <li id="ref-53">Recanatesi, S. et al. Predictive learning as a network mechanism for extracting low-dimensional latent space representations. <i>Nat. Commun.</i> 12, 1417 (2021).</li>
+        <li id="ref-54">George, D. et al. Clone-structured graph representations enable flexible learning and vicarious evaluation of cognitive maps. <i>Nat. Commun.</i> 12, 2392 (2021).</li>
+        <li id="ref-55">Fang, C., Aronov, D., Abbott, L. &amp; Mackevicius, E. L. Neural learning rules for generating flexible predictions and computing the successor representation. <i>eLife</i> 12, e80680 (2023).</li>
+        <li id="ref-56">Russek, E. M., Momennejad, I., Botvinick, M. M., Gershman, S. J. &amp; Daw, N. D. Predictive representations can link model-based reinforcement learning to model-free mechanisms. <i>PLoS Comput. Biol.</i> 13, e1005768 (2017).</li>
+        <li id="ref-57">Fuhs, M. C., VanRhoads, S. R., Casale, A. E., McNaughton, B. &amp; Touretzky, D. S. Influence of path integration versus environmental orientation on place cell remapping between visually identical environments. <i>J. Neurophysiol.</i> 94, 2603–2616 (2005).</li>
+        <li id="ref-58">Skaggs, W. E. &amp; McNaughton, B. L. Spatial firing properties of hippocampal CA1 populations in an environment containing two visually identical regions. <i>J. Neurosci.</i> 18, 8455–8466 (1998).</li>
+        <li id="ref-59">Grieves, R. M., Jenkins, B. W., Harland, B. C., Wood, E. R. &amp; Dudchenko, P. A. Place field repetition and spatial learning in a multicompartment environment. <i>Hippocampus</i> 26, 118–134 (2016).</li>
+        <li id="ref-60">Spiers, H. J., Hayman, R. M. A., Jovalekic, A., Marozzi, E. &amp; Jeffery, K. J. Place Field Repetition and Purely Local Remapping in a Multicompartment Environment. <i>Cereb. Cortex</i> 25, 10–25 (2015).</li>
+        <li id="ref-61">Bittner, K. C., Milstein, A. D., Grienberger, C., Romani, S. &amp; Magee, J. C. Behavioral time scale synaptic plasticity underlies CA1 place fields. <i>Science</i> 357, 1033–1036 (2017).</li>
       </ol>
     </article>
 
