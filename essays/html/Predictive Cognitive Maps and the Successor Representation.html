@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation, an essay by Sergio Pecirno.">
+  <link rel="stylesheet" href="../index.css">
+  <title>Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation | Sergio Pecirno</title>
+  <style>
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    article {
+      text-align: left;
+    }
+    article h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+    .byline {
+      text-align: center;
+      color: #555;
+      margin-top: -0.5rem;
+    }
+    article h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+    }
+    article p {
+      text-align: justify;
+      hyphens: auto;
+    }
+    sup a {
+      text-decoration: none;
+    }
+    .references {
+      font-size: 0.85rem;
+      color: #555;
+      padding-left: 1.8rem;
+    }
+    .references li {
+      margin-bottom: 0.4rem;
+    }
+    .nav {
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation</h1>
+      <p class="byline">Sergio Pecirno &middot; <a href="Behavioral Time Scale Synaptic Plasticity is the Neural Basis of the Successor Representation.pdf" target="_blank" rel="noopener noreferrer">pdf</a> | <a href="../../essays.html">Essays</a></p>
+
+      <h2>Synaptic Plasticity Introduction</h2>
+
+      <p>
+        Neuroscience has gained a lot from progress in machine learning. Reinforcement learning, connectionist neural networks<sup><a href="#ref-1">1</a></sup>, and deep learning<sup><a href="#ref-2">2</a></sup> research have provided us with the notion that large-scale dynamic reconfiguration of parameters facilitates different forms of learning, memory, and behavior. Specifically, reinforcement learning has given us a method for revealing the theoretical structure of learning and behavior in behaving biological systems. Yet there remain many challenges in uncovering the neural mechanisms which underlie these processes. One crucial element is how changes in the brain at the single neuron and population level give rise to this structure. These changes are largely considered to occur as a result of synaptic plasticity. Recent experimental progress has yielded fruitful progress in elucidating the underlying normative characteristics of activity in the hippocampus. Yet, how these phenomena are instantiated in the biophysical properties of single neurons remains elusive. More specifically the problem is how individual, and populations of neurons reconfigure their connections to facilitate neuronal learning that instantiates a predictive behaviorally relevant representation.
+      </p>
+
+      <h2>Hebbian Spike Timing Dependent Plasticity (STDP): Where Dogmatic Synaptic Plasticity Learning Rules Fall Short</h2>
+
+      <p>
+        The dominant model of learning in neural systems is largely Hebbian learning. This is a form of associative neural learning guided by an unsupervised process. Here, information in a system is encoded and propagated through the formation of cell assemblies<sup><a href="#ref-3">3</a></sup>. Cell assemblies form on the basis of the Hebbian primary postulate. This postulate states that, Hebbian-STDP encompasses a short timescale, on the order of tens of milliseconds, bi-directional learning rule. This form of plasticity posits that causal and acausal pairings of pre- and post-synaptic activity require coincident and repetitive stimulation to induce long-term potentiation (LTP)<sup><a href="#ref-4">4</a></sup> and long-term depression (LTD)<sup><a href="#ref-5">5,6</a></sup>. This dependency on precise timing of pre- and post-synaptic inputs, appears to be a fundamental and ubiquitous property of neural plasticity across different brain regions and species<sup><a href="#ref-7">7–11</a></sup>. The primary cellular machinery involved in inducing LTP are well characterized <i>in-vitro</i>, such as the dependency on NMDA-receptors (NMDARs) and voltage gated calcium channels (VGCCs) triggering an increase in calcium influx which corresponds to post-synaptic modification increasing or decreasing the prevalence of post-synaptic receptors and levels of single-channel conductances<sup><a href="#ref-12">12</a></sup>. The direction of change (potentiation or depression) has been shown to be modulated by the magnitude of calcium (Ca<sup>2+</sup>) influx, with high Ca<sup>2+</sup> generating LTP moderate to low levels of Ca<sup>2+</sup> generating LTD<sup><a href="#ref-13">13</a></sup>. The extent to which traditional STDP exhibits heterogeneous effects suggests that different synaptic learning rules are implemented depending on a variety of additional factors beyond the precise timing of spikes. STDP is powerful learning rule fundamental to learning and memory in both neural and non-neural architectures<sup><a href="#ref-14">14–22</a></sup>. Despite this, the primary requirements of STDP provide unique difficulties for different forms of associative learning.
+      </p>
+
+      <p>
+        First, behavior occurs on a time scale of seconds or longer. STDP posits that synaptic plasticity occurs on the order of 10s of milliseconds and cannot explain associative learning of events separated by seconds or more<sup><a href="#ref-23">23,24</a></sup>. Second, STDP requires coincidental activity on the order of &lt;50ms and many pre-post synaptic pairings to induce any meaningful potentiation<sup><a href="#ref-25">25</a></sup>. Therefore, STDP falls short as a rule that implements neural changes that require rapid onset dynamic weight changes to facilitate one-shot or few-shot learning<sup><a href="#ref-17">17,26,27</a></sup>. Third, Hebbian plasticity is an unsupervised process. This poses challenges for the well-known credit-assignment problem, i.e., how does the outcome of an action modify the correct synapses that drove associated with generating that action<sup><a href="#ref-24">24,28–30</a></sup>. Under the standard STDP framework extra modifications are necessary to compensate for these common pitfalls. Solutions, such as the use of third-factor learning rules<sup><a href="#ref-17">17,17</a></sup>, are required for instantiating longer time scale behaviorally relevant predictive representations.
+      </p>
+
+      <h2>Behavioral Time Scale Synaptic Plasticity Solves Many of the Aforementioned Limitations Traditional Models of STDP Entail</h2>
+
+      <p>
+        Behavioral time scale synaptic plasticity (BTSP)<sup><a href="#ref-31">31</a></sup> is a recently discovered form of synaptic plasticity, which naturally contains the solutions to the key issues mentioned above. BTSP may provide a solution to how the hippocampus instantiates SR-like predictive representations.
+      </p>
+
+      <p>
+        The primary mechanism of BTSP in CA1 hippocampal pyramidal neurons are Ca<sup>2+</sup> induced dendritic plateau potentials which enable a potentiated target neuron to integrate inputs that span a seconds-long time scale pre- and post-potentiation<sup><a href="#ref-28">28,31–44</a></sup>. It has long been known that the dendrites of pyramidal neurons are effectively multi-compartment non-linear regenerative integrators which enable computations distinct from somatic output<sup><a href="#ref-40">40,42,45–53</a></sup>. Dendritic plateau potentials (dPP) are characterized by a slow ramp like depolarization facilitated by extended time scale Ca<sup>2+</sup> influx. While dPPs can occur in isolation from somatic depolarization they are generally associated with depolarizing complex burst firing at the soma<sup><a href="#ref-25">25,54–56</a></sup>. The role of these dendritic events in inducing synaptic plasticity is unique. dPPs occurring in the dendrites of hippocampal pyramidal neurons have been shown to facilitate the integration of pre-synaptic active inputs, that fired roughly ~2-3 seconds before post-synaptic output, and ~1-2 seconds after. These dendritic events can occur globally propagating across entire dendritic branches or locally in single dendrites<sup><a href="#ref-39">39</a></sup>. This mechanism has been thought to propose a solution to the credit-assignment problem in neurons and facilitate synaptic associative learning at an extended, behaviorally relevant, time scale. BTSP has been shown to induce rapid significant increases in synaptic strength after just a single plateau potential. This one-shot induction has been shown to be a sufficient mechanism to explain the initial induction of place field in previously inactive neurons. This property also explains the rapid reconfiguration of a single neurons location of firing as well as the tendency for place fields to gradually shift backwards over the course of experience in a linear track environment<sup><a href="#ref-31">31,41</a></sup>.
+      </p>
+
+      <p>
+        The biophysical properties of dPPs effectively solve many of the aforementioned limitations of Hebbian-STDP mentioned above. BTSP provides a potential mechanism whereby the hippocampal representation in CA1 is be shaped by the behavioral experience of the animal. The behavioral dependence and extended timescale of BTSP may provide one mechanism by which predictive representations, like the SR, arise and evolve over the course of experience.
+      </p>
+
+      <h2>Current Research on BTSP in Linear Track Head-Fixed Experiments</h2>
+
+      <p>
+        While BTSP has been characterized as a mechanism for inducing place fields as well as for the dynamic shifting of the CA1 representation with continued experience, these experiments have been restricted to in-vitro slice preparations and in-vivo head-fixed virtual reality linear track experimentation<sup><a href="#ref-28">28,31–44</a></sup>. This is because identifying dendritic plateau potentials in-vivo remains challenging, and currently the most effective methods for doing so require high resolution single spine imaging or intracellular and juxtaceullar voltage recordings<sup><a href="#ref-31">31,35,36</a></sup>. This limits the behavioral repertoire in which BTSP can be studied. Recent research<sup><a href="#ref-57">57</a></sup> has proposed methods for characterizing proxies of BTSP induced plasticity. One proxy is the common skew of the shape of a place field which can be explained by the direction and velocity of movement during induction of a BTSP dendritic event. Recent computational modelling results suggest we can effectively compare different synaptic learning rules to elucidate the role of BTSP in shaping hippocampal representations.
+      </p>
+
+      <p>
+        Madar et al., demonstrated that in a linear track, BTSP has been shown to induce place fields as well as explain the gradual shifting forward or backwards of a field on subsequent laps of experience<sup><a href="#ref-58">58</a></sup>. This experiment used a simple feedforward neural network, CA3 inputs to CA1. They modelled neuron outputs as classic high resolution leaky integrate and fire spiking model which varied in synaptic learning rules (STDP vs. BTSP). The modelling demonstrated that BTSP, but not Hebbian-STDP, successfully explains the place cell shifting dynamics in a 1-dimensional linear track. These results suggest that modelling CA1 using BTSP learning rules captures the dynamics of shifting fields at the individual cell level and aggregately at the population level.
+      </p>
+
+      <h2>BTSP is the Neural Mechanism underling the Instantiation of the Hippocampal SR</h2>
+
+      <p>
+        The successor representation (SR) [See essay: <a href="Predictive Cognitive Maps and the Successor Representation.html">Predictive Cognitive Maps and the Successor Representation</a> for a more detailed introduction to the relationship between cognitive maps and the SR] enables flexible and dynamic reconfiguration of representations which are continually shaped on the basis of an individual’s behavior. Using this model our recent work has demonstrated that the variance in hippocampal activity can be explained by the variance in behavior. This and other theoretical and experimental work suggest the hippocampus instantiates a predictive SR-based representation shaped by an individual’s experience. This requires neural mechanisms which capture the core features of the SR. It has been demonstrated that BTSP can explain the instantiation of place fields and common characteristics associated with their induction and the subsequent evolution of their activity. One core feature of this synaptic learning rule is its ability to rapidly induce and reconfigure place fields in a one-shot manner. Another crucial feature of this learning rule is the ability to shape receptive fields on the basis of an individual’s behavior. Due to the similarities between SR-based representations and those produced by BTSP it is plausible that this learning rule is how the hippocampus instantiates the SR.
+      </p>
+
+      <h2>Bibliography</h2>
+
+      <ol class="references">
+        <li id="ref-1">Rumelhart, D. E., McClelland, J. L., &amp; AU. <i>Parallel Distributed Processing: Explorations in the Microstructure of Cognition: Foundations.</i> (The MIT Press, 1986). <a href="https://doi.org/10.7551/mitpress/5236.001.0001" target="_blank" rel="noopener noreferrer">doi:10.7551/mitpress/5236.001.0001</a>.</li>
+        <li id="ref-2">Goodfellow, I., Bengio, Y., Courville, A. &amp; Bengio, Y. <i>Deep Learning.</i> vol. 1 (MIT press Cambridge, 2016).</li>
+        <li id="ref-3">Hebb, D. <i>The organization of behavior.</i> EmphNew york. (1949).</li>
+        <li id="ref-4">Bliss, T. V. &amp; Lømo, T. Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path. <i>J. Physiol.</i> 232, 331–356 (1973).</li>
+        <li id="ref-5">Bi, G. &amp; Poo, M. Synaptic Modification by Correlated Activity: Hebb’s Postulate Revisited. <i>Annu. Rev. Neurosci.</i> 24, 139–166 (2001).</li>
+        <li id="ref-6">Feldman, D. E. The Spike-Timing Dependence of Plasticity. <i>Neuron</i> 75, 556–571 (2012).</li>
+        <li id="ref-7">Jacob, V., Brasier, D. J., Erchova, I., Feldman, D. &amp; Shulz, D. E. Spike Timing-Dependent Synaptic Depression in the In Vivo Barrel Cortex of the Rat. <i>J. Neurosci.</i> 27, 1271–1284 (2007).</li>
+        <li id="ref-8">Nishimura, Y., Perlmutter, S. I., Eaton, R. W. &amp; Fetz, E. E. Spike-Timing-Dependent Plasticity in Primate Corticospinal Connections Induced during Free Behavior. <i>Neuron</i> 80, 1301–1309 (2013).</li>
+        <li id="ref-9">Song, S. &amp; Abbott, L. F. Cortical Development and Remapping through Spike Timing-Dependent Plasticity. <i>Neuron</i> 32, 339–350 (2001).</li>
+        <li id="ref-10">Casula, E. P., Pellicciari, M. C., Picazio, S., Caltagirone, C. &amp; Koch, G. Spike-timing-dependent plasticity in the human dorso-lateral prefrontal cortex. <i>NeuroImage</i> 143, 204–213 (2016).</li>
+        <li id="ref-11">Sgritta, M., Locatelli, F., Soda, T., Prestori, F. &amp; D’Angelo, E. U. Hebbian Spike-Timing Dependent Plasticity at the Cerebellar Input Stage. <i>J. Neurosci.</i> 37, 2809–2823 (2017).</li>
+        <li id="ref-12">Malinow, R. &amp; Malenka, R. C. AMPA Receptor Trafficking and Synaptic Plasticity. <i>Annu. Rev. Neurosci.</i> 25, 103–126 (2002).</li>
+        <li id="ref-13">Lisman, J. A mechanism for the Hebb and the anti-Hebb processes underlying learning and memory. <i>Proc. Natl. Acad. Sci.</i> 86, 9574–9578 (1989).</li>
+        <li id="ref-14">Clopath, C., Büsing, L., Vasilaki, E. &amp; Gerstner, W. Connectivity reflects coding: a model of voltage-based STDP with homeostasis. <i>Nat. Neurosci.</i> 13, 344–352 (2010).</li>
+        <li id="ref-15">Gilson, M., Masquelier, T. &amp; Hugues, E. STDP Allows Fast Rate-Modulated Coding with Poisson-Like Spike Trains. <i>PLoS Comput. Biol.</i> 7, e1002231 (2011).</li>
+        <li id="ref-16">Dringenberg, H. C. The history of long-term potentiation as a memory mechanism: Controversies, confirmation, and some lessons to remember. <i>Hippocampus</i> 30, 987–1012 (2020).</li>
+        <li id="ref-17">Magee, J. C. &amp; Grienberger, C. Synaptic Plasticity Forms and Functions. <i>Annu. Rev. Neurosci.</i> 43, 95–117 (2020).</li>
+        <li id="ref-18">Hopfield, J. J. Neural networks and physical systems with emergent collective computational abilities. <i>Proc. Natl. Acad. Sci.</i> 79, 2554–2558 (1982).</li>
+        <li id="ref-19">Ocker, G. K., Litwin-Kumar, A. &amp; Doiron, B. Self-Organization of Microcircuits in Networks of Spiking Neurons with Plastic Synapses. <i>PLOS Comput. Biol.</i> 11, e1004458 (2015).</li>
+        <li id="ref-20">Caporale, N. &amp; Dan, Y. Spike Timing–Dependent Plasticity: A Hebbian Learning Rule. <i>Annu. Rev. Neurosci.</i> 31, 25–46 (2008).</li>
+        <li id="ref-21">Dan, Y. &amp; Poo, M. Spike Timing-Dependent Plasticity of Neural Circuits. <i>Neuron</i> 44, 23–30 (2004).</li>
+        <li id="ref-22">Markram, H., Gerstner, W. &amp; Sjöström, P. J. Spike-Timing-Dependent Plasticity: A Comprehensive Overview. <i>Front. Synaptic Neurosci.</i> 4, (2012).</li>
+        <li id="ref-23">Frémaux, N. &amp; Gerstner, W. Neuromodulated Spike-Timing-Dependent Plasticity, and Theory of Three-Factor Learning Rules. <i>Front. Neural Circuits</i> 9, (2016).</li>
+        <li id="ref-24">Madar, A. D. et al. Behavioral Timescale Synaptic Plasticity: A Burst in the Field of Learning and Memory. <i>J. Neurosci.</i> 45, e1332252025 (2025).</li>
+        <li id="ref-25">Markram, H., Lübke, J., Frotscher, M. &amp; Sakmann, B. Regulation of Synaptic Efficacy by Coincidence of Postsynaptic APs and EPSPs. <i>Science</i> 275, 213–215 (1997).</li>
+        <li id="ref-26">Suvrathan, A. Beyond STDP — towards diverse and functionally relevant plasticity rules. <i>Curr. Opin. Neurobiol.</i> 54, 12–19 (2019).</li>
+        <li id="ref-27">Richards, B. A. &amp; Lillicrap, T. P. Dendritic solutions to the credit assignment problem. <i>Curr. Opin. Neurobiol.</i> 54, 28–36 (2019).</li>
+        <li id="ref-28">Cone, I. &amp; Shouval, H. Z. Behavioral Time Scale Plasticity of Place Fields: Mathematical Analysis. <i>Front. Comput. Neurosci.</i> 15, 640235 (2021).</li>
+        <li id="ref-29">Suvrathan, A. Beyond STDP — towards diverse and functionally relevant plasticity rules. <i>Curr. Opin. Neurobiol.</i> 54, 12–19 (2019).</li>
+        <li id="ref-30">Richards, B. A. &amp; Lillicrap, T. P. Dendritic solutions to the credit assignment problem. <i>Curr. Opin. Neurobiol.</i> 54, 28–36 (2019).</li>
+        <li id="ref-31">Bittner, K. C., Milstein, A. D., Grienberger, C., Romani, S. &amp; Magee, J. C. Behavioral time scale synaptic plasticity underlies CA1 place fields. <i>Science</i> 357, 1033–1036 (2017).</li>
+        <li id="ref-32">Bittner, K. C. et al. Conjunctive input processing drives feature selectivity in hippocampal CA1 neurons. <i>Nat. Neurosci.</i> 18, 1133–1142 (2015).</li>
+        <li id="ref-33">Cohen, J. D., Bolstad, M. &amp; Lee, A. K. Experience-dependent shaping of hippocampal CA1 intracellular activity in novel and familiar environments. <i>eLife</i> 6, e23040 (2017).</li>
+        <li id="ref-34">Dong, C., Madar, A. D. &amp; Sheffield, M. E. J. Distinct place cell dynamics in CA1 and CA3 encode experience in new environments. <i>Nat. Commun.</i> 12, 2977 (2021).</li>
+        <li id="ref-35">Fan, L. Z. et al. All-optical physiology resolves a synaptic basis for behavioral timescale plasticity. <i>Cell</i> 186, 543-559.e19 (2023).</li>
+        <li id="ref-36">Gonzalez, K. C. et al. Synaptic basis of feature selectivity in hippocampal neurons. <i>Nature</i> 637, 1152–1160 (2025).</li>
+        <li id="ref-37">Grienberger, C. &amp; Magee, J. C. Entorhinal cortex directs learning-related changes in CA1 representations. <i>Nature</i> 611, 554–562 (2022).</li>
+        <li id="ref-38">Grienberger, C., Chen, X. &amp; Konnerth, A. NMDA Receptor-Dependent Multidendrite Ca<sup>2+</sup> Spikes Required for Hippocampal Burst Firing In Vivo. <i>Neuron</i> 81, 1274–1281 (2014).</li>
+        <li id="ref-39">Jain, A. et al. Dendritic, delayed, stochastic CaMKII activation in behavioural time scale plasticity. <i>Nature</i> 635, 151–159 (2024).</li>
+        <li id="ref-40">Larkum, M. A cellular mechanism for cortical associations: an organizing principle for the cerebral cortex. <i>Trends Neurosci.</i> 36, 141–151 (2013).</li>
+        <li id="ref-41">Sheffield, M. E. &amp; Dombeck, D. A. The binding solution? <i>Nat. Neurosci.</i> 18, 1060–1062 (2015).</li>
+        <li id="ref-42">Tsay, D., Dudman, J. T. &amp; Siegelbaum, S. A. HCN1 Channels Constrain Synaptically Evoked Ca<sup>2+</sup> Spikes in Distal Dendrites of CA1 Pyramidal Neurons. <i>Neuron</i> 56, 1076–1089 (2007).</li>
+        <li id="ref-43">Milstein, A. D. et al. Bidirectional synaptic plasticity rapidly modifies hippocampal representations. <i>eLife</i> 10, e73046 (2021).</li>
+        <li id="ref-44">Antic, S. D., Zhou, W., Moore, A. R., Short, S. M. &amp; Ikonomu, K. D. The decade of the dendritic NMDA spike. <i>J. Neurosci. Res.</i> 88, 2991–3001 (2010).</li>
+        <li id="ref-45">Larkum, M. E., Zhu, J. J. &amp; Sakmann, B. A new cellular mechanism for coupling inputs arriving at different cortical layers. <i>Nature</i> 398, 338–341 (1999).</li>
+        <li id="ref-46">Magee, J. C. Behavioral timescale synaptic plasticity: properties, elements and functions. <i>Nat. Neurosci.</i> (2026). <a href="https://doi.org/10.1038/s41593-026-02214-2" target="_blank" rel="noopener noreferrer">doi:10.1038/s41593-026-02214-2</a>.</li>
+        <li id="ref-47">Davie, J. T., Clark, B. A. &amp; Häusser, M. The Origin of the Complex Spike in Cerebellar Purkinje Cells. <i>J. Neurosci.</i> 28, 7599–7609 (2008).</li>
+        <li id="ref-48">Gambino, F. et al. Sensory-evoked LTP driven by dendritic plateau potentials in vivo. <i>Nature</i> 515, 116–119 (2014).</li>
+        <li id="ref-49">Golding, N. L., Jung, H., Mickus, T. &amp; Spruston, N. Dendritic Calcium Spike Initiation and Repolarization Are Controlled by Distinct Potassium Channel Subtypes in CA1 Pyramidal Neurons. <i>J. Neurosci.</i> 19, 8789–8798 (1999).</li>
+        <li id="ref-50">Harnett, M. T., Xu, N.-L., Magee, J. C. &amp; Williams, S. R. Potassium Channels Control the Interaction between Active Dendritic Integration Compartments in Layer 5 Cortical Pyramidal Neurons. <i>Neuron</i> 79, 516–529 (2013).</li>
+        <li id="ref-51">Lee, B. H. et al. Fast dendritic excitations primarily mediate back-propagation in CA1 pyramidal neurons during behavior. Preprint at <a href="https://doi.org/10.64898/2026.01.03.696606" target="_blank" rel="noopener noreferrer">https://doi.org/10.64898/2026.01.03.696606</a> (2026).</li>
+        <li id="ref-52">Magee, J. C. &amp; Carruth, M. Dendritic voltage-gated ion channels regulate the action potential firing mode of hippocampal CA1 pyramidal neurons. <i>J. Neurophysiol.</i> 82, 1895–1901 (1999).</li>
+        <li id="ref-53">Schiller, J., Schiller, Y., Stuart, G. &amp; Sakmann, B. Calcium action potentials restricted to distal apical dendrites of rat neocortical pyramidal neurons. <i>J. Physiol.</i> 505, 605–616 (1997).</li>
+        <li id="ref-54">Lisman, J. E. Bursts as a unit of neural information: making unreliable synapses reliable. <i>Trends Neurosci.</i> 20, 38–43 (1997).</li>
+        <li id="ref-55">Kiehn, O. Plateau potentials and active integration in the ‘final common pathway’ for motor behaviour. <i>Trends Neurosci.</i> 14, 68–73 (1991).</li>
+        <li id="ref-56">Zeldenrust, F., Wadman, W. J. &amp; Englitz, B. Neural coding with bursts—current state and future perspectives. <i>Front. Comput. Neurosci.</i> 12, 48 (2018).</li>
+        <li id="ref-57">Sumegi, M. et al. Diverse calcium dynamics underlie place field formation in hippocampal CA1 pyramidal cells. <i>eLife</i> 13, RP103676 (2025).</li>
+        <li id="ref-58">Madar, A. D., Jiang, A., Dong, C. &amp; Sheffield, M. E. Synaptic plasticity rules driving representational shifting in the hippocampus. <i>Nat. Neurosci.</i> 28, 848–860 (2025).</li>
+      </ol>
+    </article>
+
+    <p class="nav"><a href="../../essays.html">Essays</a></p>
+  </main>
+</body>
+</html>

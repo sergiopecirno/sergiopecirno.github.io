@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Brief History of Cognitive Maps, an essay by Sergio Pecirno.">
+  <link rel="stylesheet" href="../../index.css">
+  <title>A Brief History of Cognitive Maps | Sergio Pecirno</title>
+  <style>
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    article {
+      text-align: left;
+    }
+    article h1 {
+      text-align: center;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+    .byline {
+      text-align: center;
+      color: #555;
+      margin-top: -0.5rem;
+    }
+    article h2 {
+      font-size: 1.15rem;
+      margin-top: 2rem;
+    }
+    article p {
+      text-align: justify;
+      hyphens: auto;
+    }
+    sup a {
+      text-decoration: none;
+    }
+    .footnotes {
+      font-size: 0.85rem;
+      color: #555;
+      border-top: 1px solid #ddd;
+      margin-top: 2rem;
+      padding-top: 0.8rem;
+    }
+    .footnotes p {
+      text-align: left;
+      margin: 0.4rem 0;
+    }
+    .references {
+      font-size: 0.85rem;
+      color: #555;
+      padding-left: 1.8rem;
+    }
+    .references li {
+      margin-bottom: 0.4rem;
+    }
+    .nav {
+      text-align: center;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>A Brief History of Cognitive Maps</h1>
+      <p class="byline">Sergio Pecirno &middot; <a href="../A Brief History of Cognitive Maps.pdf" target="_blank" rel="noopener noreferrer">pdf</a> | <a href="../../essays.html">Essays</a> </p>
+
+      <h2>Multiple routes to successful navigation</h2>
+
+      <p>
+        Biology presents mobile animals with the fundamental challenge of navigating their environments, from basic foraging and exploration to extensive migratory patterns<sup><a href="#ref-1">1</a></sup>. Navigation and the wide array of processes that underlie continuous interaction with the environment are crucial to animal survival. How animals navigate has been a question of interest relevant to a wide array of disciplines including ethology, ecology, evolutionary biology, psychology, neuroscience, and even fields such as robotics and machine learning, often to implement, <i>in silico</i>, biologically inspired navigation strategies<sup><a href="#ref-2">2–7</a></sup>.
+      </p>
+
+      <p>
+        Not all organisms navigate using the same strategies. Navigation comprises diverse neuronal and behavioral mechanisms that depend heavily on the sensory ecology of the organism in question. For example, various species of insects rely on polarization-sensitive receptors, which enable them to distinguish sunlight as an orienting guide, allowing them to accurately navigate extensive distances<sup><a href="#ref-8">8</a></sup>. Additionally, many species use a combination of strategies at any given time. At birth, sea turtles use three consecutive methods to navigate to sea<sup><a href="#ref-9">9</a></sup>. First, upon emerging onto the sand, they calculate the beach slope (downslope indicates the sea direction) and begin moving towards the sea. Once they reach the water, they rely on wave physics to guide them farther from land. When they are far enough from land, they imprint geomagnetic cues associated with the sun's directional light<sup><a href="#ref-9">9</a></sup>. This geomagnetic tag can then be used years later to guide their migration back to their initial birthplace and breeding grounds<sup><a href="#ref-10">10</a></sup>. In these cases, and many others, there is a difference between navigating by knowing what to do and by knowing where one is.
+      </p>
+
+      <h2>Cognitive maps and knowing where one is</h2>
+
+      <p>
+        Mammals display a wide array of useful navigation strategies deployed across biology, and one useful instantiation of a spatial representation is a cognitive map (Tolman, 1948). Cognitive maps are rich, dynamic knowledge structures that represent the relationships between an individual and the features, events, and locations experienced in the world (O’Keefe &amp; Nadel, 1978; Tolman, 1948). Mammals, from rodents to humans, are thought to encode latent representations of their environments that enable distinct behaviors requiring inference, generalization, and prediction, such as taking shortcuts, planning detours, recombining known paths, or reasoning about unseen relationships. Behaviors like these exploit the relational structure of an environment encoded in a cognitive map and go beyond simple stimulus-based associations or habituation, which, phenomenologically, correspond to “knowing what to do”. Effectively, cognitive maps provide the knowledge of “where one is”. Cognitive mapping theory arose in the early to mid-20th century from rodent navigation experiments, and these maps have often been thought to represent an internal representation of Euclidean space; however, as we will see, the form of these rich knowledge structures may be generalizable to a variety of arbitrary state spaces.
+      </p>
+
+      <h2>Before cognitive maps: From stimulus response to latent representations</h2>
+
+      <p>
+        Much of the early research on mammalian navigation was done in rodents navigating simple and complex environments at a time when stimulus-response (SR<sup><a class="fn-mark" id="fnref-1" href="#fn-1">*</a></sup>) based psychology dominated theory and the conditioned reflex was the central unit of behavior<sup><a href="#ref-14">14</a></sup>. Under the SR framework, rodents could learn to navigate an environment by sequentially concatenating simple stimulus-response action pairs, and the formation of more complex internal representations was not in question. SR postulated that reward was a necessary and sufficient component for initiating goals and facilitating learning. It was not until behavioral psychologist Willard Small experimentally showed that rodents, in the absence of any obvious goals or rewards, could form a representation of the environment's physical layout that could later be recruited to drive adaptive, goal-directed behavior<sup><a href="#ref-18">18,19</a></sup>. In Small’s experiment, rats were allowed to explore a complex maze in the absence of any reward that would otherwise have driven learned stimulus-response-based associations. After the initial exposure, Small then tested the rats experimentally by introducing a food reward to the environment. If the rats had learned an internal representation of the environment's layout, then a steep, rapid increase in learning to navigate towards the food reward should occur. In fact, after introducing the reward, Small observed a steep, progressive decrease in total time spent navigating the maze on each subsequent trial. Small concluded that the rats had learned a memory, or model, of the environment from free exploration, which, upon the accidental discovery of the food, was then used to flexibly enable goal-directed behavior. This was the first notion that rodents could, in the absence of any appetitive stimuli, learn a representation of their environment. While the formal term had not been introduced until later<sup><a href="#ref-20">20</a></sup>, Small was the first to uncover and introduce the notion of latent representations in rats.
+      </p>
+
+      <p>
+        It was not until Edward Tolman wrote one of the most influential works in the study of spatial representation and navigation<sup><a href="#ref-21">21</a></sup> that Small’s discoveries were formulated into a coherent theory. Tolman pioneered the notion that rodents maintained representations of their environments in the form of cognitive maps<sup><a href="#ref-21">21</a></sup>. His theory rested on five core theoretical descriptions of behavioral experimental findings: Latent learning<sup><a href="#ref-20">20,22</a></sup>, Vicarious trial and error (VTE)<sup><a href="#ref-23">23–26</a></sup>, searching for the stimulus<sup><a href="#ref-27">27</a></sup>, hypothesis testing<sup><a href="#ref-28">28</a></sup>, and spatial orientation<sup><a href="#ref-29">29</a></sup>. Using these five descriptions, Tolman concluded that rodent navigation is a rich and highly complex process. Latent learning showed that in the absence of any obvious goals or rewards, free curiosity<sup><a class="fn-mark" id="fnref-2" href="#fn-2">†</a></sup> was all the motivation needed to learn a representation of one’s environment<sup><a href="#ref-20">20,22</a></sup>. VTE and stimulus-search experiments demonstrated that rodents were not passively responding to stimuli but rather engaging in active, conscious sampling between stimuli<sup><a href="#ref-23">23–27</a></sup>. Hypothesis testing demonstrated more complex decision-making requiring that an individual maintain a memory of which behaviors have already been tested and their alternatives<sup><a href="#ref-28">28</a></sup>. Spatial orientation experiments showed that rodents were learning a more global representation of the relationships among different locations in space, enabling flexible path updating when the environment changed<sup><a href="#ref-29">29</a></sup>.
+      </p>
+
+      <p>
+        Together, these behavioral findings laid the conceptual foundation for understanding navigation as more than a sequence of learned stimulus-based responses and suggested a construction of internal models that support prediction, inference, generalization, and planning. For a neuroscientist, truth lies in the jump from these theoretical models to instantiation in brains and biological plausibility. Making this jump requires careful and rigorous experimentation. With the advent of <i>in vivo</i> electrophysiology in the mid- to late-20<sup>th</sup> century, researchers began to uncover the neural substrates of Tolman’s theoretical cognitive map.
+      </p>
+
+      <h2>The neuroscience of cognitive maps</h2>
+
+      <p>
+        In parallel with these early behavioral experiments, neuroscientists were attempting to uncover the neural instantiation of biological learning and memory, and their implications for navigation. In rats, through lesion and pharmacological manipulations, it was shown that one area, the hippocampus, was implicated in successive discrimination tasks and maze learning<sup><a href="#ref-30">30–36</a></sup>. These studies showed that rodents that underwent hippocampal ablation performed significantly worse on tasks requiring stimulus discrimination in a maze environment, such as learning to turn left or right in a T-maze when presented with either a black or a white cue card<sup><a href="#ref-31">31</a></sup>. Motivated by this previous work, John O’Keefe and Johnathan Dostrovsky hypothesized that the deficits seen in navigation tasks associated with hippocampal lesions “<i>could be due to the loss of a neural system which provides the animal with a cognitive, or spatial, map of its environment</i>”<sup><a href="#ref-37">37</a></sup>. Using microelectrodes implanted in the brain, a novel technique at the time, they were able to record from dorsal CA1 of the hippocampus while rats navigated a simple rectangular environment. They discovered neurons with spiking activity that were modulated by the rat’s spatial location<sup><a href="#ref-37">37</a></sup>. Due to their spatially localized patterns of activity, these neurons came to be known as place cells<sup><a href="#ref-38">38–41</a></sup> and have proven to be one of the most reliable properties of hippocampal neurons.
+      </p>
+
+      <p>
+        Place cells are defined as cells that fire when the animal is at a specific location in an environment; this specific location of firing is known as a neuron’s place field, and firing rates outside of a cell’s field are low<sup><a href="#ref-41">41</a></sup>. In any given environment, sparse ensembles of place cells and their receptive fields provide a decodable representation of the navigator’s location<sup><a href="#ref-42">42–47</a></sup>. Populations of place cells in CA1, with spatially distinct receptive fields, tile the entire environment, and this was taken to be evidence of the neural instantiation of a cognitive map of that environment<sup><a href="#ref-38">38</a></sup>. Individual place cells do not restrict their activity to a single environment and have been shown to participate in the formation of multiple distinct environmental maps<sup><a href="#ref-48">48</a></sup>, possibly contributing to the orthogonalization of different experiences. Soon after this initial discovery, researchers sought to uncover the primary determinants of CA1 neuronal activity. This early work showed that the primary determinant of hippocampal receptive fields was a rodent’s location in space, and that their firing did not depend on other sensory or experiential features, such as the animal's heading direction. This activity was the neural basis of an allocentric representation of the environment<sup><a href="#ref-38">38</a></sup>. Much subsequent research has been conducted to uncover which other features of experience determine the outcomes of place cell activity.
+      </p>
+
+      <h2>The determinants of hippocampal place cells: geometric determinants of place cell activity</h2>
+
+      <p>
+        Early neuroscience derived many theoretical predictions naturally from the neuron doctrine, in which neurons are the fundamental units of the nervous system<sup><a href="#ref-49">49,50</a></sup>. This approach has dominated sensory neuroscience, in which many neurons display dedicated, non-trivial responses to specific external features of the world<sup><a href="#ref-51">51–53</a></sup>.<sup><a class="fn-mark" id="fnref-3" href="#fn-3">‡</a></sup> This dogmatic perspective, that neurons act as feature<sup><a class="fn-mark" id="fnref-4" href="#fn-4">§</a></sup> detectors, formed the basis for the canonical open-field experiments and environmental manipulations in early rodent navigation neuroscience research.
+      </p>
+
+      <p>
+        Tethered to the dedicated neuron hypothesis, the earliest experimental manipulations of hippocampal CA1 activity showed that sensory control of place cell activity is polymodal, with effective stimuli being visual, olfactory, and tactile. For example, it had been robustly shown that in environments where primary features, such as the environment’s geometry or polarizing cues, are held fixed, place cells maintained stable firing fields<sup><a href="#ref-54">54</a></sup>. In an environment where a polarizing cue card is rotated, place units showed equal rotation of their fields to the cue card, indicating the cells’ activity was anchored to the location of the local polarizing cue<sup><a href="#ref-54">54</a></sup>. Interestingly, if the cue card was removed, place cells continued to fire relative to the cue card's last location<sup><a href="#ref-55">55</a></sup>. This change in a neuron’s firing characteristics, such as the spatial location of a receptive field or any bidirectional alteration in firing rate, is known as remapping (Muller et al., 1987) and forms the basis for interpreting which manipulations drive changes in these neurons' responses. In another experiment where a square environment was morphed by distorting the length of the walls, such as elongating one or more of the walls, the shape of a place cell’s field was shown to distort in a similar manner, with a corresponding elongation<sup><a href="#ref-56">56</a></sup>. Even more pronounced effects of remapping occur when the geometry of an environment is changed, such as from a square to a circle<sup><a href="#ref-57">57</a></sup>. Further evidence for geometric determinants showed that place cells exhibit recurring firing patterns in repeating and parallel environments<sup><a href="#ref-58">58–61</a></sup>. In these experiments, identical compartments are aligned by origin of entry (parallel or rotated relative to each other), and the degree of orientation determines the degree of place cell repetition. It was concluded that place field repetition results from encoding local environmental features, such as boundaries and shape, rather than from self-motion cues that could be used to differentiate rooms<sup><a href="#ref-56">56,62,63</a></sup>. Given the spatial nature of these manipulations, it was natural to infer that cognitive maps were dependent on, and distinguished by, the spatial layout of an environment.
+      </p>
+
+      <h2>Beyond geometry: sensory and contextual determinants of place cells</h2>
+
+      <p>
+        Subsequent data began to suggest that other non-spatial features of experience contributed to a place cell’s output, suggesting the contribution of alternative determinants. For example, in experiments where the environment is geometrically stable and different non-spatial sensory features of the environment are manipulated, such as the color and odor of the environment, place cells have been shown to remap their firing activity depending on which sensory feature is changed<sup><a href="#ref-64">64,65</a></sup>. In a now-classic experiment, rats explored a square environment under four conditions, pairwise combinations varying either in wall color (black or white) or odor (vanilla or lemon). They showed that, despite a stable geometry, many CA1 neurons altered either their firing location or their firing rate when the odor associated with an environment was switched from vanilla to lemon. Another subset of neurons remapped when the walls were switched from black to white. Each neuron exhibited a unique change in each feature condition, with some neurons responding to changes in one feature and most responding to changes in both features<sup><a href="#ref-64">64</a></sup>. This suggests that each individual neuron receives inputs from different downstream sensory sets, and that population dynamics are emergent aggregations of distinct constituent changes at the single-cell level. Either way, this early work suggested that the spatial nature of hippocampal activity is also modulated by non-spatial environmental features and that these neurons were likely conjunctively coding for various sensory stimuli in the environment such as odor, color, and texture<sup><a href="#ref-64">64–69</a></sup>.
+      </p>
+
+      <p>
+        Many experiments have shown that place cells can be modulated by sensory features in the environment, but individual place cells also exhibit stable tuning in the absence of salient sensory input. After a brief period of exploration, CA1 neurons maintained their firing fields in complete darkness, suggesting that place cells track current cues and the individual’s recent experience<sup><a href="#ref-70">70</a></sup>. Place cells have also been shown to respond to distances traveled agnostic to sensory input and aspects of the behavioral and temporal structure of the experiment<sup><a href="#ref-71">71–77</a></sup>. These latter findings offer a different perspective on hippocampal representations by shifting them from being externally modulated by feature manipulation to being generated and sustained internally<sup><a href="#ref-78">78,79</a></sup>. On this view, the same physical environment can elicit different firing patterns depending on the animal’s recent experience or current context<sup><a href="#ref-80">80,81</a></sup>, potentially reflecting non-spatial variables such as task demands, goals, or inferred latent state. These ideas have motivated further experimentation to parse the relative contribution of features in the world in shaping hippocampal activity.
+      </p>
+
+      <h2>What are cognitive maps really?</h2>
+
+      <p>
+        The hippocampal field has oscillated between experimenter-defined sensory manipulations that suggest hippocampal place cell activity encodes objective responses to external stimuli and the view that place cells are an internally generated instance of cognition<sup><a href="#ref-82">82</a></sup>. This latter perspective is more consistent with the original conception of cognitive maps proposed by Tolman as well as the theory formally proposed in the foundational publication <i>The hippocampus as a cognitive map</i><sup><a href="#ref-38">38,83</a></sup>. As we will see, significant evidence has accumulated in favor of the latter view.
+      </p>
+
+      <h2>Cognitive maps represent task structures and non-spatial state-spaces</h2>
+
+      <p>
+        Early on, researchers had recognized the behavioral dependency of place cells. It had been demonstrated that in environments where there was repetitive directional movement, unlike an open field, such as in a radial arm maze or a linear track, place cells showed directional tuning<sup><a href="#ref-84">84–86</a></sup>. This modulation was also present in experiments with a linear task-based structure<sup><a href="#ref-87">87,88</a></sup>. Alternatively, in an open-field environment where the individual is left to random foraging, place cells fire in a direction-independent manner. Markus et al. showed that when food was randomly scattered across the environment to encourage random foraging, place fields were less directionally modulated than when rats were taught to run stereotypical trajectories to fixed reward locations<sup><a href="#ref-86">86</a></sup>. Frank et al. recorded hippocampal neurons while animals navigated a three-pronged linear track and showed that many cells in CA1 fired at significantly different rates when the animal was in the same position, depending on where it had come from or where it was going<sup><a href="#ref-89">89</a></sup>. Wood et al. conducted a modified T-maze experiment and demonstrated that place cells distinguish overlapping trajectories, such that neurons displayed spiking activity localized to the center arm but depended on whether the rat was traversing a left or right trial<sup><a href="#ref-90">90</a></sup>. Hollup et al. demonstrated that if a behavior was significant, i.e., crucial in accomplishing a goal, it tended to be over-represented by cognitive maps<sup><a href="#ref-91">91</a></sup>. Early theoretical ideas began to emerge in parallel with these experiments, supporting the view that the hippocampus plays a more general cognitive role in encoding experiences<sup><a href="#ref-92">92</a></sup>. Dupret et al. demonstrated that task learning reshapes hippocampal place fields, and this reorganization predicts performance on a spatial memory task<sup><a href="#ref-93">93</a></sup>. Fenton et al. suggested that place cells could be modulated by attention-like mechanisms and dynamically respond to time-varying sets of available features, rather than to a static representation of location<sup><a href="#ref-94">94</a></sup>. More recently, these phenomena, described early as modulation by behavioral dependence and task-based encoding, have been formalized more generally by the hippocampus encoding trajectories through the content, or states<sup><a class="fn-mark" id="fnref-5" href="#fn-5">¶</a></sup>, of experiences. The idea that cognitive maps are associative relational representations among the arbitrary content of our experiences is consistent with Tolman’s original conception<sup><a href="#ref-21">21</a></sup>.
+      </p>
+
+      <p>
+        These findings support the notion that hippocampal activity is not a fixed readout of position but rather is shaped by the animal’s ongoing experience. A natural interpretation is that place-cell populations encode trajectories through a task-defined state space, where “location” is only one component of a broader representation of experience. For example, Geva-Sagiv et al. recorded hippocampal neurons in Egyptian fruit bats and found that the same task in the same environment could elicit different hippocampal maps depending on which sensory modality was available<sup><a href="#ref-95">95</a></sup>. Bats display two equally dominant sensory modalities, vision and echolocation. In this experiment, bats were trained to perform a task under two conditions: one in which they could see (light condition) and one in which they could not (dark condition), with the use of echolocation required in the latter. Various manipulations were performed to fully remove the effect of echolocation during the light condition, and experimenters found that many hippocampal cells showed stable tuning within each sensory condition and that their firing properties changed across conditions. They also showed that the map’s resolution, measured as the spatial information content of each neuron’s activity, correlated with the resolution of the sensory input (echolocation is noisier than vision). The authors suggested that there might be a different map for each sensory condition under which an environment is experienced, rather than a single map to which all sensory conditions contribute<sup><a href="#ref-95">95</a></sup>. In related work, Aronov et al. trained rats to perform a sound manipulation task (SMT), in which they learned to use a joystick to progressively increase a sound's frequency until a target frequency was reached to obtain a reward<sup><a href="#ref-96">96</a></sup>. During the SMT, a significant portion of hippocampal neurons exhibited discrete and stable patterns of activity, with firing fields tuned to specific task instances. Crucially, the majority of these neurons did not respond to task-associated stimuli in the absence of behavioral engagement, when sound frequencies were played back without task engagement. This suggested that the patterns of activity arise from the task’s behaviorally engaging nature for the rat. Radvansky &amp; Dombeck trained mice to learn to follow two distinct odor gradients to obtain a reward<sup><a href="#ref-97">97</a></sup>. By defining odorants as continuous variables, the authors showed that CA1 neurons displayed odor-direction-dependent firing fields. By creating an environment defined solely by olfactory stimuli and evoking traditional CA1 place-like tuning, the authors showed that it was possible to recruit cognitive mapping on the basis of a single sensory feature. The directional tuning preference suggests that CA1 may encode a representation of trajectories along a sensory continuum, rather than in space<sup><a href="#ref-97">97</a></sup>.
+      </p>
+
+      <p>
+        This more recent evidence is indicative of the hippocampus’ capability to represent a variety of different state-spaces such as visual space<sup><a href="#ref-95">95</a></sup>, echolocation space<sup><a href="#ref-95">95</a></sup>, auditory space<sup><a href="#ref-96">96</a></sup>, and olfactory space<sup><a href="#ref-97">97</a></sup>. In each case, it is not the sensory features <i>per se</i> that determine the map, but the experienced transitions and structured relationships among states within that space. On this view, hippocampal representations encode a relational graph of states, which offers a unifying explanation for many behaviorally dependent spatially agnostic effects observed in early place cell experiments. Under this framing, a cognitive map is not just a record of where states the navigator isare, but a model of how experience unfolds. This motivates a view that cognitive maps represent sequences of experience, defining a current state as containing information and expectations about what states are likely to occur next. Deducible from the evidence presented above, it is clear that the hippocampus plays an important role in the encoding of experience and the formation of memories, and this begs the question: how are cognitive maps used by the brain?
+      </p>
+
+      <div class="footnotes">
+        <p id="fn-1"><a href="#fnref-1">*</a> Not to be mistaken for the Successor representation (SR), a predictive model used as a normative description of hippocampal phenomena<sup><a href="#ref-11">11–13</a></sup>.</p>
+        <p id="fn-2"><a href="#fnref-2">†</a> It should be recognized that curiosity is nor formally characterized in the brain and can be substituted for the abstract goal of reducing uncertainty by knowing one’s environment.</p>
+        <p id="fn-3"><a href="#fnref-3">‡</a> I choose to cite Hubel and Wiesel here because the visual system offers a canonical and tractable example of neurons responding to specific stimuli, such as typically seen with the feature detectors in early visual processing.</p>
+        <p id="fn-4"><a href="#fnref-4">§</a> Biological and silicone neural networks effectively orthogonalize representations by generating sparse distinct vector-based representations in high dimensional spaces. Therefore, I define a feature as a direction in activation space, and you have a full set of distinct features when you have a full-rank matrix of row wise activation vectors. This means that the notion of a feature and dedicated coding extends to many arbitrary things including concepts and the various contents of experience.</p>
+        <p id="fn-5"><a href="#fnref-5">¶</a> I will use states to mathematically define content. States reduce nicely in spatial environments where discrete bins represent locations in Euclidean planar space. State becomes more difficult to interpret in other theoretical spaces such as task-space or sensory spaces.</p>
+      </div>
+
+      <h2>Bibliography</h2>
+
+      <ol class="references">
+        <li id="ref-1">Åkesson, S., Boström, J., Liedvogel, M. &amp; Muheim, R. Animal navigation. in Animal Movement Across Scales (eds Hansson, L.-A. &amp; Åkesson, S.) 151–178 (Oxford University Press, 2014). <a href="https://doi.org/10.1093/acprof:oso/9780199677184.003.0009" target="_blank" rel="noopener noreferrer">doi:10.1093/acprof:oso/9780199677184.003.0009</a>.</li>
+        <li id="ref-2">Trullier, O., Wiener, S. I., Berthoz, A. &amp; Meyer, J.-A. BIOLOGICALLY BASED ARTIFICIAL NAVIGATION SYSTEMS: REVIEW AND PROSPECTS. Prog. Neurobiol. 51, 483–544 (1997).</li>
+        <li id="ref-3">Xu, D., Gao, R., Zhang, W.-H., Wei, X.-X. &amp; Wu, Y. N. Emergence of Grid-like Representations by Training Recurrent Networks with Conformal Normalization. Preprint at <a href="https://doi.org/10.48550/arXiv.2310.19192" target="_blank" rel="noopener noreferrer">https://doi.org/10.48550/arXiv.2310.19192</a> (2024).</li>
+        <li id="ref-4">Lu, Y., Cen, J., Alkhoury Maroun, R. &amp; Webb, B. Insect-inspired Embodied Visual Route Following. J. Bionic Eng. 22, 1167–1193 (2025).</li>
+        <li id="ref-5">Banino, A. et al. Vector-based navigation using grid-like representations in artificial agents. Nature 557, 429–433 (2018).</li>
+        <li id="ref-6">Cuperlier, N. Neurobiologically inspired mobile robot navigation and planning. Front. Neurorobotics 1, (2007).</li>
+        <li id="ref-7">Arleo, A. &amp; Gerstner, W. Spatial cognition and neuro-mimetic navigation: a model of hippocampal place cell activity. Biol. Cybern. 83, 287–299 (2000).</li>
+        <li id="ref-8">Heinze, S. Unraveling the neural basis of insect navigation. Curr. Opin. Insect Sci. 24, 58–67 (2017).</li>
+        <li id="ref-9">Freas, C. A. &amp; Cheng, K. The Basis of Navigation Across Species. Annu. Rev. Psychol. 73, 217–241 (2022).</li>
+        <li id="ref-10">Brothers, J. R. &amp; Lohmann, K. J. Evidence for Geomagnetic Imprinting and Magnetic Navigation in the Natal Homing of Sea Turtles. Curr. Biol. 25, 392–396 (2015).</li>
+        <li id="ref-11">Dayan, P. Improving Generalization for Temporal Difference Learning: The Successor Representation. Neural Comput. 5, 613–624 (1993).</li>
+        <li id="ref-12">Stachenfeld, K. L., Botvinick, M. M. &amp; Gershman, S. J. Design principles of the hippocampal cognitive map. Adv. Neural Inf. Process. Syst. 27, (2014).</li>
+        <li id="ref-13">Stachenfeld, K. L., Botvinick, M. M. &amp; Gershman, S. J. The hippocampus as a predictive map. Nat. Neurosci. 20, 1643–1653 (2017).</li>
+        <li id="ref-14">Watson, J. B. The place of the conditioned-reflex in psychology. Psychol. Rev. 23, 89–116 (1916).</li>
+        <li id="ref-15">Sutton, R. S. &amp; Barto, A. Reinforcement Learning: An Introduction. (The MIT Press, Cambridge, Massachusetts London, England, 2020).</li>
+        <li id="ref-16">Sutton, R. S. &amp; Barto, A. G. Toward a modern theory of adaptive networks: Expectation and prediction. Psychol. Rev. 88, 135–170 (1981).</li>
+        <li id="ref-17">Sutton, R. S. &amp; Barto, A. G. Time-derivative models of Pavlovian reinforcement. Learn. Comput. Neurosci. Found. Adapt. Netw. (1988).</li>
+        <li id="ref-18">Small, W. S. Notes on the Psychic Development of the Young White Rat. Am. J. Psychol. 11, 80 (1899).</li>
+        <li id="ref-19">Small, W. S. Experimental Study of the Mental Processes of the Rat. II. Am. J. Psychol. 12, 206 (1901).</li>
+        <li id="ref-20">Blodgett, H. C. The effect of the introduction of reward upon the maze performance of rats. Univ. Calif. Publ. Psychol. (1929).</li>
+        <li id="ref-21">Tolman, E. C. Cognitive maps in rats and men. Psychol. Rev. 55, 189–208 (1948).</li>
+        <li id="ref-22">Tolman, E. C. &amp; Honzik, C. H. Introduction and removal of reward, and maze performance in rats. Univ. Calif. Publ. Psychol. (1930).</li>
+        <li id="ref-23">Muenzinger, K. F. Vicarious Trial and Error at a Point of Choice: I. A General Survey of its Relation to Learning Efficiency. Pedagog. Semin. J. Genet. Psychol. 53, 75–86 (1938).</li>
+        <li id="ref-24">Tolman, E. C. The determiners of behavior at a choice point. Psychol. Rev. 45, 1–41 (1938).</li>
+        <li id="ref-25">Lashley, K. S. The Mechanism of Vision: I. A Method for Rapid Analysis of Pattern-Vision in the Rat. Pedagog. Semin. J. Genet. Psychol. 37, 453–460 (1930).</li>
+        <li id="ref-26">Tolman, E. C. Prediction of vicarious trial and error by means of the schematic sowbug. Psychol. Rev. 46, 318–336 (1939).</li>
+        <li id="ref-27">Hudson, B. B. One Trial Learning: A Study of the Avoidance Behavior of the Rat. (University of California, Berkeley, 1947).</li>
+        <li id="ref-28">Krechevsky, I. The Genesis of “Hypotheses” in Rats. (University of California Press, 1932).</li>
+        <li id="ref-29">Tolman, E. C., Ritchie, B. F. &amp; Kalish, D. Studies in spatial learning. I. Orientation and the short-cut. J. Exp. Psychol. 36, 13 (1946).</li>
+        <li id="ref-30">Kaada, B. R., Rasmussen, E. W. &amp; Kveim, O. Effects of hippocampal lesions on maze learning and retention in rats. Exp. Neurol. 3, 333–355 (1961).</li>
+        <li id="ref-31">Kimble, D. P. The effects of bilateral hippocampal lesions in rats. J. Comp. Physiol. Psychol. 56, 273–283 (1963).</li>
+        <li id="ref-32">Niki, H. RESPONSE PERSEVERATION FOLLOWING THE HIPPOCAMPAL ABLATION IN THE RAT. Jpn. Psychol. Res. 8, 1–9 (1966).</li>
+        <li id="ref-33">Leaton, R. N. Exploratory behavior in rats with hippocampal lesions. J. Comp. Physiol. Psychol. 59, 325–330 (1965).</li>
+        <li id="ref-34">Roberts, W. W., Dember, W. N. &amp; Brodwick, M. Alternation and exploration in rats with hippocampal lesions. J. Comp. Physiol. Psychol. 55, 695–700 (1962).</li>
+        <li id="ref-35">Douglas, R. J. &amp; Isaacson, R. L. Hippocampal lesions and activity. Psychon. Sci. 1, 187–188 (1964).</li>
+        <li id="ref-36">Douglas, R. J. The hippocampus and behavior. Psychol. Bull. 67, 416–442 (1967).</li>
+        <li id="ref-37">O’Keefe, J. &amp; Dostrovsky, J. The hippocampus as a spatial map. Preliminary evidence from unit activity in the freely-moving rat. Brain Res. 34, 171–175 (1971).</li>
+        <li id="ref-38">O’Keefe, J. &amp; Nadel, L. The Hippocampus as a Cognitive Map. (Clarendon Press, Oxford, 1978).</li>
+        <li id="ref-39">Best, P. &amp; Ranck, J. Reliability of the relationship between hippocampal unit activity and behavior in the rat. in vol. 1 837 (1975).</li>
+        <li id="ref-40">O’Keefe, J. Place units in the hippocampus of the freely moving rat. Exp. Neurol. 51, 78–109 (1976).</li>
+        <li id="ref-41">O’Keefe, J. A review of the hippocampal place cells. Prog. Neurobiol. 13, 419–439 (1979).</li>
+        <li id="ref-42">Wilson, M. A. &amp; McNaughton, B. L. Dynamics of the Hippocampal Ensemble Code for Space. Science 261, 1055–1058 (1993).</li>
+        <li id="ref-43">Brown, E. N., Frank, L. M., Tang, D., Quirk, M. C. &amp; Wilson, M. A. A statistical paradigm for neural spike train decoding applied to position prediction from ensemble firing patterns of rat hippocampal place cells. J. Neurosci. 18, 7411–7425 (1998).</li>
+        <li id="ref-44">Zhang, K., Ginzburg, I., McNaughton, B. L. &amp; Sejnowski, T. J. Interpreting neuronal population activity by reconstruction: unified framework with application to hippocampal place cells. J. Neurophysiol. 79, 1017–1044 (1998).</li>
+        <li id="ref-45">Deng, X., Liu, D. F., Kay, K., Frank, L. M. &amp; Eden, U. T. Clusterless decoding of position from multiunit activity using a marked point process filter. Neural Comput. 27, 1438–1460 (2015).</li>
+        <li id="ref-46">Tu, M., Zhao, R., Adler, A., Gan, W.-B. &amp; Chen, Z. S. Efficient position decoding methods based on fluorescence calcium imaging in the mouse hippocampus. Neural Comput. 32, 1144–1167 (2020).</li>
+        <li id="ref-47">Tampuu, A., Matiisen, T., Ólafsdóttir, H. F., Barry, C. &amp; Vicente, R. Efficient neural decoding of self-location with a deep recurrent network. PLoS Comput. Biol. 15, e1006822 (2019).</li>
+        <li id="ref-48">Alme, C. B. et al. Place cells in the hippocampus: Eleven maps for eleven rooms. Proc. Natl. Acad. Sci. 111, 18428–18435 (2014).</li>
+        <li id="ref-49">Golgi, C. The neuron doctrine-theory and facts. Nobel Lect. 1921, 190–217 (1906).</li>
+        <li id="ref-50">Yuste, R. From the neuron doctrine to neural networks. Nat. Rev. Neurosci. 16, 487–497 (2015).</li>
+        <li id="ref-51">Barlow, H. B. Single units and sensation: a neuron doctrine for perceptual psychology? Perception 1, 371–394 (1972).</li>
+        <li id="ref-52">Konorski, J. Integrative activity of the brain. (1967).</li>
+        <li id="ref-53">Hubel, D. H. &amp; Wiesel, T. N. Receptive fields, binocular interaction and functional architecture in the cat’s visual cortex. J. Physiol. 160, 106 (1962).</li>
+        <li id="ref-54">Muller, R. U. &amp; Kubie, J. L. The effects of changes in the environment on the spatial firing of hippocampal complex-spike cells. J. Neurosci. 7, 1951–1968 (1987).</li>
+        <li id="ref-55">O’Keefe, J. &amp; Speakman, A. 1987. Single unit activity in the rat hippocampus during a spatial memory task. Exp. Brain Res. 68, 1–27 (1987).</li>
+        <li id="ref-56">O’Keefe, J. &amp; Burgess, N. Geometric determinants of the place fields of hippocampal neurons. Nature 381, 425–428 (1996).</li>
+        <li id="ref-57">Lever, C., Wills, T., Cacucci, F., Burgess, N. &amp; O’Keefe, J. Long-term plasticity in hippocampal place-cell representation of environmental geometry. Nature 416, 90–94 (2002).</li>
+        <li id="ref-58">Grieves, R. M., Jenkins, B. W., Harland, B. C., Wood, E. R. &amp; Dudchenko, P. A. Place field repetition and spatial learning in a multicompartment environment. Hippocampus 26, 118– 134 (2016).</li>
+        <li id="ref-59">Skaggs, W. E. &amp; McNaughton, B. L. Spatial firing properties of hippocampal CA1 populations in an environment containing two visually identical regions. J. Neurosci. 18, 8455–8466 (1998).</li>
+        <li id="ref-60">Fuhs, M. C., VanRhoads, S. R., Casale, A. E., McNaughton, B. &amp; Touretzky, D. S. Influence of path integration versus environmental orientation on place cell remapping between visually identical environments. J. Neurophysiol. 94, 2603–2616 (2005).</li>
+        <li id="ref-61">Spiers, H. J., Hayman, R. M. A., Jovalekic, A., Marozzi, E. &amp; Jeffery, K. J. Place Field Repetition and Purely Local Remapping in a Multicompartment Environment. Cereb. Cortex 25, 10–25 (2015).</li>
+        <li id="ref-62">Barry, C. et al. The Boundary Vector Cell Model of Place Cell Firing and Spatial Memory. Rev. Neurosci. 17, (2006).</li>
+        <li id="ref-63">Hartley, T., Burgess, N., Lever, C., Cacucci, F. &amp; O’Keefe, J. Modeling place fields in terms of the cortical inputs to the hippocampus. Hippocampus 10, 369–379 (2000).</li>
+        <li id="ref-64">Anderson, M. I. &amp; Jeffery, K. J. Heterogeneous Modulation of Place Cell Firing by Changes in Context. J. Neurosci. 23, 8827–8835 (2003).</li>
+        <li id="ref-65">Jeffery, K. J. &amp; Anderson, M. I. Dissociation of the geometric and contextual influences on place cells. Hippocampus 13, 868–872 (2003).</li>
+        <li id="ref-66">Wood, E. R., Dudchenko, P. A. &amp; Eichenbaum, H. The global record of memory in hippocampal neuronal activity. Nature 397, 613–616 (1999).</li>
+        <li id="ref-67">Leutgeb, S. et al. Independent Codes for Spatial and Episodic Memory in Hippocampal Neuronal Ensembles. Science 309, 619–623 (2005).</li>
+        <li id="ref-68">O’Keefe, J. &amp; Krupic, J. Do hippocampal pyramidal cells respond to nonspatial stimuli? Physiol. Rev. 101, 1427–1456 (2021).</li>
+        <li id="ref-69">Bostock, E., Muller, R. U. &amp; Kubie, J. L. Experience‐dependent modifications of hippocampal place cell firing. Hippocampus 1, 193–205 (1991).</li>
+        <li id="ref-70">Quirk, G., Muller, R. &amp; Kubie, J. The firing of hippocampal place cells in the dark depends on the rat’s recent experience. J. Neurosci. 10, 2008–2017 (1990).</li>
+        <li id="ref-71">Gothard, K., Skaggs, W., Moore, K. &amp; McNaughton, B. Binding of hippocampal CA1 neural activity to multiple reference frames in a landmark-based navigation task. J. Neurosci. 16, 823–835 (1996).</li>
+        <li id="ref-72">Terrazas, A. et al. Self-Motion and the Hippocampal Spatial Metric. J. Neurosci. 25, 8085– 8096 (2005).</li>
+        <li id="ref-73">Pastalkova, E., Itskov, V., Amarasingham, A. &amp; Buzsáki, G. Internally Generated Cell Assembly Sequences in the Rat Hippocampus. Science 321, 1322–1327 (2008).</li>
+        <li id="ref-74">Ravassard, P. et al. Multisensory Control of Hippocampal Spatiotemporal Selectivity. Science 340, 1342–1346 (2013).</li>
+        <li id="ref-75">Chen, G., King, J. A., Burgess, N. &amp; O’Keefe, J. How vision and movement combine in the hippocampal place code. Proc. Natl. Acad. Sci. 110, 378–383 (2013).</li>
+        <li id="ref-76">Aghajan, Z. M. et al. Impaired spatial selectivity and intact phase precession in two-dimensional virtual reality. Nat. Neurosci. 18, 121–128 (2015).</li>
+        <li id="ref-77">Villette, V., Malvache, A., Tressard, T., Dupuy, N. &amp; Cossart, R. Internally Recurring Hippocampal Sequences as a Population Template of Spatiotemporal Information. Neuron 88, 357–366 (2015).</li>
+        <li id="ref-78">György Buzsáki, M. The Brain from inside Out. (Oxford University Press, 2019).</li>
+        <li id="ref-79">Dragoi, G. The generative grammar of the brain: a critique of internally generated representations. Nat. Rev. Neurosci. 25, 60–75 (2024).</li>
+        <li id="ref-80">Shapiro, M. L., Tanila, H. &amp; Eichenbaum, H. Cues that hippocampal place cells encode: dynamic and hierarchical representation of local and distal stimuli. Hippocampus 7, 624–642 (1997).</li>
+        <li id="ref-81">Smith, D. M. &amp; Mizumori, S. J. Hippocampal place cells, context, and episodic memory. Hippocampus 16, 716–729 (2006).</li>
+        <li id="ref-82">Fenton, A. A. Remapping revisited: how the hippocampus represents different spaces. Nat. Rev. Neurosci. 25, 428–448 (2024).</li>
+        <li id="ref-83">O’keefe, J. &amp; Nadel, L. Précis of O’Keefe &amp; Nadel’s The hippocampus as a cognitive map. Behav. Brain Sci. 2, 487–494 (1979).</li>
+        <li id="ref-84">McNaughton, B. L., Barnes, C. A. &amp; O’Keefe, J. The contributions of position, direction, and velocity to single unit activity in the hippocampus of freely-moving rats. Exp. Brain Res. 52, 41–49 (1983).</li>
+        <li id="ref-85">O’Keefe, J. &amp; Recce, M. L. Phase relationship between hippocampal place units and the EEG theta rhythm. Hippocampus 3, 317–330 (1993).</li>
+        <li id="ref-86">Markus, E. J. et al. Interactions between location and task affect the spatial and directional firing of hippocampal neurons. J. Neurosci. 15, 7079–7094 (1995).</li>
+        <li id="ref-87">Wiener, S., Paul, C. &amp; Eichenbaum, H. Spatial and behavioral correlates of hippocampal neuronal activity. J. Neurosci. 9, 2737–2763 (1989).</li>
+        <li id="ref-88">Breese, C., Hampson, R. E. &amp; Deadwyler, S. A. Hippocampal place cells: stereotypy and plasticity. J. Neurosci. 9, 1097–1111 (1989).</li>
+        <li id="ref-89">Frank, L. M., Brown, E. N. &amp; Wilson, M. Trajectory Encoding in the Hippocampus and Entorhinal Cortex. Neuron 27, 169–178 (2000).</li>
+        <li id="ref-90">Wood, E. R., Dudchenko, P. A., Robitsek, R. J. &amp; Eichenbaum, H. Hippocampal neurons encode information about different types of memory episodes occurring in the same location. Neuron 27, 623–633 (2000).</li>
+        <li id="ref-91">Hollup, S. A., Molden, S., Donnett, J. G., Moser, M.-B. &amp; Moser, E. I. Accumulation of Hippocampal Place Fields at the Goal Location in an Annular Watermaze Task. J. Neurosci. 21, 1635–1644 (2001).</li>
+        <li id="ref-92">Eichenbaum, H., Dudchenko, P., Wood, E., Shapiro, M. &amp; Tanila, H. The Hippocampus, Memory, and Place Cells. Neuron 23, 209–226 (1999).</li>
+        <li id="ref-93">Dupret, D., O’Neill, J., Pleydell-Bouverie, B. &amp; Csicsvari, J. The reorganization and reactivation of hippocampal maps predict spatial memory performance. Nat. Neurosci. 13, 995–1002 (2010).</li>
+        <li id="ref-94">Fenton, A. A. et al. Attention-like modulation of hippocampus place cell discharge. J. Neurosci. 30, 4613–4625 (2010).</li>
+        <li id="ref-95">Geva-Sagiv, M., Romani, S., Las, L. &amp; Ulanovsky, N. Hippocampal global remapping for different sensory modalities in flying bats. Nat. Neurosci. 19, 952–958 (2016).</li>
+        <li id="ref-96">Aronov, D., Nevers, R. &amp; Tank, D. W. Mapping of a non-spatial dimension by the hippocampal–entorhinal circuit. Nature 543, 719–722 (2017).</li>
+        <li id="ref-97">Radvansky, B. A. &amp; Dombeck, D. A. An olfactory virtual reality system for mice. Nat. Commun. 9, 839 (2018).</li>
+      </ol>
+    </article>
+
+    <p class="nav"><a href="../../essays.html">Essays</a></p>
+  </main>
+</body>
+</html>
