@@ -25,3 +25,12 @@ img {
   height: auto;
   align-content: center;
 }
+
+.essays {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+}
+.essays li {
+  margin-bottom: 0.8rem;
+}
