@@ -31,6 +31,15 @@ img {
   padding: 0;
   margin: 1.5rem 0 0;
 }
+
+/* .essays {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem auto 0;
+  width: fit-content;
+  text-align: left;
+} */
+
 .essays li {
   margin-bottom: 0.8rem;
 }
